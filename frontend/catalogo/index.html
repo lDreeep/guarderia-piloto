@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Página pública del catálogo. Está aislada de la app: no carga app.js,
+       no usa la sesión de empleados y solo habla con /api/catalogo. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0b1724" />
+  <title>Vehículos disponibles · Guardería Demo</title>
+  <meta name="description" content="Stock de vehículos de Guardería Demo." />
+  <link rel="icon" href="/assets/icono-blanco-192.png" />
+  <link rel="apple-touch-icon" href="/assets/icono-iphone-180.png" />
+  <link rel="stylesheet" href="/catalogo/catalogo.css" />
+  <link rel="stylesheet" href="/marca.css" />
+  <script src="/marca.js" defer></script>
+  <script src="/catalogo/catalogo.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-atras" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+    <symbol id="ic-compartir" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v6a3 3 0 003 3h8a3 3 0 003-3v-6" /></symbol>
+    <symbol id="ic-mensaje" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></symbol>
+    <symbol id="ic-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17" /></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+    <symbol id="ic-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    <symbol id="ic-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+    <symbol id="ic-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20.5c.9-3.9 3.7-6 7.5-6s6.6 2.1 7.5 6" /></symbol>
+    <symbol id="ic-filtros" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></symbol>
+    <symbol id="ic-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13l11-6.5z" /></symbol>
+    <symbol id="ic-local" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.7 1.3 3 2.7 3s2.6-1.3 2.6-3c0 1.7 1.3 3 2.7 3s2.6-1.3 2.6-3c0 1.7 1.3 3 2.7 3s2.7-1.3 2.7-3M10 20v-4.5h4V20" /></symbol>
+    <symbol id="ic-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+    <symbol id="ic-candado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 018 0v2.5" /></symbol>
+    <symbol id="ic-fotos" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><circle cx="9" cy="10" r="1.6" /><path d="M21 16l-5-5-8 8" /></symbol>
+    <symbol id="ic-ubicacion" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.7 9.7 0 00-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1012 2.2zm0 17.7a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3z" /></symbol>
+  </svg>
+
+  <main id="c-app" class="c-app" aria-live="polite">
+    <!-- Lista -->
+    <section class="c-vista c-vista-lista" id="c-vista-lista">
+      <header class="c-portada" id="c-portada">
+        <img class="c-portada-logo" src="/assets/logo-completo-blanco.png" alt="" data-marca-alt />
+        <div class="c-portada-texto">
+          <h1>Vehículos 0 km y usados, listos para entregar</h1>
+          <div class="c-portada-btns">
+            <button type="button" class="c-pbtn c-pbtn-0km" id="c-ver-0km">Ver 0 km</button>
+            <a class="c-pbtn c-pbtn-llegar" id="c-llegar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-ubicacion" /></svg>Cómo llegar</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="c-cuerpo">
+        <section class="c-tipos" id="c-tipos" hidden>
+          <h2 class="c-sec">Elegí por tipo</h2>
+          <div class="c-tipos-fila" id="c-tipos-fila"></div>
+        </section>
+        <form class="c-buscador" id="c-buscador" role="search" hidden>
+          <svg aria-hidden="true"><use href="#ic-buscar" /></svg>
+          <input type="search" id="c-buscar" placeholder="Buscar por marca, modelo o año" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="search" aria-label="Buscar vehículos" />
+          <button type="button" id="c-buscar-borrar" aria-label="Borrar búsqueda" hidden><svg aria-hidden="true"><use href="#ic-cerrar" /></svg></button>
+          <button type="button" class="c-filtros-btn" id="c-filtros-btn" aria-label="Filtrar por 0 km o usados" aria-expanded="false" aria-controls="c-filtros" hidden><svg aria-hidden="true"><use href="#ic-filtros" /></svg></button>
+        </form>
+        <div class="c-filtros" id="c-filtros" role="tablist" aria-label="Filtrar por condición" hidden></div>
+        <h2 class="c-sec c-sec-stock" id="c-sec-stock" hidden>Todo el stock <span id="c-stock-n">0</span></h2>
+        <p class="c-cantidad" id="c-cantidad"></p>
+        <div class="c-grilla" id="c-grilla"></div>
+        <footer class="c-pie">
+          <img src="/assets/logo-isotipo.png" alt="" />
+          <p><strong data-marca="nombre"></strong><span id="c-pie-ciudad" data-marca="ciudad"></span></p>
+          <p class="c-pie-nota">Precios y disponibilidad sujetos a confirmación.</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Ficha de un vehículo -->
+    <section class="c-vista c-vista-ficha" id="c-vista-ficha" hidden></section>
+
+    <!-- Link vencido / error -->
+    <section class="c-vista c-vista-estado" id="c-vista-estado" hidden>
+      <div class="c-estado">
+        <img src="/assets/logo-completo.png" alt="" data-marca-alt class="c-estado-logo c-logo-claro" />
+        <img src="/assets/logo-completo-blanco.png" alt="" data-marca-alt class="c-estado-logo c-logo-oscuro" />
+        <span class="c-estado-icono"><svg><use href="#ic-candado" /></svg></span>
+        <h1 id="c-estado-titulo">Este link ya no está disponible</h1>
+        <p id="c-estado-texto">Pedile a quien te lo mandó un link nuevo para ver los vehículos.</p>
+        <button type="button" class="c-btn c-btn-secundario" id="c-estado-reintentar" hidden>Volver a intentar</button>
+      </div>
+    </section>
+  </main>
+
+  <a class="c-wa-flotante" id="c-wa-flotante" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" hidden><svg><use href="#ic-wa" /></svg></a>
+
+  <!-- Formulario de consulta / reserva -->
+  <div class="c-velo" id="c-velo" hidden></div>
+  <div class="c-hoja" id="c-hoja" role="dialog" aria-modal="true" aria-labelledby="c-hoja-titulo" hidden>
+    <span class="c-manija" aria-hidden="true"></span>
+    <button type="button" class="c-hoja-cerrar" id="c-hoja-cerrar" aria-label="Cerrar"><svg><use href="#ic-cerrar" /></svg></button>
+    <div class="c-hoja-contenido" id="c-hoja-form">
+      <h2 class="c-hoja-titulo" id="c-hoja-titulo">Consultar</h2>
+      <p class="c-hoja-sub" id="c-hoja-sub"></p>
+      <div class="c-mini" id="c-mini"></div>
+      <form id="c-form" novalidate autocomplete="on">
+        <label class="c-campo"><span>Nombre y apellido</span><input type="text" id="c-nombre" name="name" autocomplete="name" maxlength="80" required /></label>
+        <label class="c-campo"><span>WhatsApp</span><input type="tel" id="c-telefono" name="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="2254 55-1234" required /></label>
+        <label class="c-campo"><span>Mensaje <em>(opcional)</em></span><textarea id="c-mensaje" rows="2" maxlength="500"></textarea></label>
+        <!-- Trampa para bots: una persona no ve ni completa este campo. -->
+        <label class="c-trampa" aria-hidden="true">Sitio web<input type="text" id="c-sitio" name="sitio" tabindex="-1" autocomplete="off" /></label>
+        <p class="c-error" id="c-error" role="alert"></p>
+        <button type="submit" class="c-btn c-btn-primario c-btn-enviar" id="c-enviar"><span class="c-btn-texto">Enviar</span><span class="c-spinner" aria-hidden="true"></span></button>
+        <p class="c-privacidad"><svg><use href="#ic-escudo" /></svg>Usamos tus datos solo para responderte sobre este vehículo.</p>
+      </form>
+    </div>
+    <div class="c-hoja-contenido c-exito" id="c-hoja-exito" hidden>
+      <span class="c-exito-tilde"><svg><use href="#ic-check" /></svg></span>
+      <h2 id="c-exito-titulo">¡Listo!</h2>
+      <p id="c-exito-texto"></p>
+      <button type="button" class="c-btn c-btn-secundario" id="c-exito-volver">Seguir viendo</button>
+    </div>
+  </div>
+
+  <!-- Visor de fotos a pantalla completa -->
+  <div class="c-visor" id="c-visor" role="dialog" aria-modal="true" aria-label="Fotos" hidden>
+    <div class="c-visor-pista" id="c-visor-pista"></div>
+    <button type="button" class="c-visor-cerrar" id="c-visor-cerrar" aria-label="Cerrar"><svg><use href="#ic-cerrar" /></svg></button>
+    <button type="button" class="c-visor-flecha c-visor-izq" id="c-visor-izq" aria-label="Foto anterior" hidden><svg><use href="#ic-atras" /></svg></button>
+    <button type="button" class="c-visor-flecha c-visor-der" id="c-visor-der" aria-label="Foto siguiente" hidden><svg><use href="#ic-atras" /></svg></button>
+    <span class="c-visor-contador" id="c-visor-contador"></span>
+  </div>
+
+  <div class="c-toast" id="c-toast" role="status" hidden></div>
+</body>
+</html>

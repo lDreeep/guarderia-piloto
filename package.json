@@ -1,0 +1,11 @@
+{
+  "name": "guarderia-app",
+  "private": true,
+  "description": "App de guardería de vehículos (Supabase + Vercel)",
+  "scripts": {
+    "marca": "node scripts/marca.js",
+    "crear-admin": "node scripts/crear-admin.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=20" }
+}

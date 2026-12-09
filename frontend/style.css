@@ -1,0 +1,5908 @@
+.estado-acceso {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--fondo-pagina);
+  color: var(--negro);
+}
+.estado-acceso-card { text-align: center; padding: 24px; }
+.estado-acceso-card p { font-weight: 600; margin-top: 18px; }
+.estado-acceso-spinner { width: 40px; height: 40px; color: var(--azul); animation: acceso-girar 1s linear infinite; }
+@keyframes acceso-girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .estado-acceso-spinner { animation: none; } }
+:root {
+  /* --azul, --azul-oscuro y --azul-claro vienen de marca.css (npm run marca). */
+  --negro: #111111;
+  --texto-secundario: #667085;
+  --texto-terciario: #98a2b3;
+  --fondo-pagina: #f2f4f7;
+  --fondo-card: #ffffff;
+  --fondo-sutil: #f8f9fb;
+  --fondo-sutil-2: #f2f4f7;
+  --fondo-hover: #f1f2f5;
+  --fondo-celeste: #eaf4fb;
+  --fondo-esqueleto: #e4e7ec;
+  --borde: #eef0f3;
+  --borde-suave: #eaecf0;
+  --borde-fuerte: #d0d5dd;
+  --verde: #067647;
+  --rojo: #b42318;
+  --badge-azul-bg: #eaf4fb;
+  --badge-azul-color: var(--azul);
+  --badge-celeste-bg: #e0f2fe;
+  --badge-celeste-color: #0284c7;
+  --badge-gris-bg: #f1f2f4;
+  --badge-gris-color: #667085;
+  --badge-verde-bg: #eafaf0;
+  --badge-verde-color: #067647;
+  --badge-rojo-bg: #fdecec;
+  --badge-rojo-color: #b42318;
+  --sombra-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px rgba(16, 24, 40, 0.07);
+}
+
+/* Modo oscuro: sigue el sistema operativo por defecto, y el botón de
+   tema (sol/luna) puede forzar uno específico guardando la elección en
+   localStorage (ver aplicarTema/temaEfectivo en app.js). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --negro: #eef1f5;
+    --texto-secundario: #9aa5b5;
+    --texto-terciario: #7c8798;
+    --fondo-pagina: #0c1520;
+    --fondo-card: #16202e;
+    --fondo-sutil: #1c2836;
+    --fondo-sutil-2: #1e2a3a;
+    --fondo-hover: #24333f;
+    --fondo-celeste: #16324a;
+    --fondo-esqueleto: #223040;
+    --borde: #263241;
+    --borde-suave: #2a3847;
+    --borde-fuerte: #3a4a5c;
+    --verde: #3ecf8e;
+    --rojo: #f18d84;
+    --badge-azul-bg: #163049;
+    --badge-azul-color: var(--azul-modo-oscuro);
+    --badge-celeste-bg: #123449;
+    --badge-celeste-color: #63c3f0;
+    --badge-gris-bg: #232f3b;
+    --badge-gris-color: #9aa5b5;
+    --badge-verde-bg: #113827;
+    --badge-verde-color: #4fe0a0;
+    --badge-rojo-bg: #3a1f1e;
+    --badge-rojo-color: #f18d84;
+    --sombra-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-tema="oscuro"] {
+  --negro: #eef1f5;
+  --texto-secundario: #9aa5b5;
+  --texto-terciario: #7c8798;
+  --fondo-pagina: #0c1520;
+  --fondo-card: #16202e;
+  --fondo-sutil: #1c2836;
+  --fondo-sutil-2: #1e2a3a;
+  --fondo-hover: #24333f;
+  --fondo-celeste: #16324a;
+  --fondo-esqueleto: #223040;
+  --borde: #263241;
+  --borde-suave: #2a3847;
+  --borde-fuerte: #3a4a5c;
+  --verde: #3ecf8e;
+  --rojo: #f18d84;
+  --badge-azul-bg: #163049;
+  --badge-azul-color: var(--azul-modo-oscuro);
+  --badge-celeste-bg: #123449;
+  --badge-celeste-color: #63c3f0;
+  --badge-gris-bg: #232f3b;
+  --badge-gris-color: #9aa5b5;
+  --badge-verde-bg: #113827;
+  --badge-verde-color: #4fe0a0;
+  --badge-rojo-bg: #3a1f1e;
+  --badge-rojo-color: #f18d84;
+  --sombra-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  overscroll-behavior-y: contain;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fondo-pagina);
+  font-family: 'Inter', -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--negro);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+
+/* La foto del login va en una capa fija detrás de todo, así siempre
+   cubre la pantalla entera sin importar el alto de la página (en
+   iPhone, una imagen "cover" en el body se estiraba al alto total
+   del documento y podía quedar fuera de la vista). */
+body.login-activo {
+  background-color: #031426;
+  overflow-x: hidden;
+}
+
+body.login-activo::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(180deg, rgba(3, 20, 38, 0.45) 0%, rgba(3, 22, 42, 0.72) 55%, rgba(2, 16, 32, 0.94) 100%),
+    url('assets/login-fondo.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+}
+
+.icono-btn {
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.girando {
+  animation: girar 0.8s linear infinite;
+}
+
+.pull-refresh-indicador {
+  position: relative;
+  z-index: 2;
+  height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: height 0.15s ease;
+}
+
+.pull-refresh-indicador.listo {
+  color: var(--azul-claro);
+}
+
+.pull-refresh-indicador .icono-btn {
+  margin-right: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.pull-refresh-indicador.girando .icono-btn {
+  animation: girar 0.8s linear infinite;
+}
+
+.login-hero-logo {
+  display: block;
+  max-width: 300px;
+  width: 82%;
+  margin: 0 auto;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7)) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+  view-transition-name: logo-marca;
+}
+
+.ficha-hero {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: -24px;
+  padding: 18px 0 60px;
+  background-image: linear-gradient(180deg, rgba(3, 20, 38, 0.35) 0%, rgba(3, 22, 42, 0.55) 55%, rgba(2, 16, 32, 0.88) 100%),
+    url('assets/login-fondo.jpg');
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.ficha-hero-contenido {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.ficha-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ficha-hero-logo {
+  height: 30px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+  view-transition-name: logo-marca;
+}
+
+.ficha-hero-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+
+.btn-hero-tema {
+  width: 36px;
+  height: 36px;
+  margin-top: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 20, 35, 0.55);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.btn-hero-tema .icono-btn {
+  margin-right: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.ficha-hero-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.avatar-empleado {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ficha-hero-textos {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.ficha-hero-hola {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.ficha-hero-nombre {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.busqueda-card,
+.recientes-card {
+  position: relative;
+  background: var(--fondo-card);
+  border-radius: 24px;
+  padding: 22px 18px 18px;
+  box-shadow: var(--sombra-card);
+  z-index: 1;
+}
+
+.busqueda-card {
+  margin: -40px 0 20px;
+}
+
+.recientes-card {
+  margin: 0 0 20px;
+}
+
+.opciones-busqueda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.busqueda-card > .opciones-busqueda:first-child {
+  margin-top: 0;
+}
+
+.tarjeta-opcion {
+  width: auto;
+  margin-top: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  background: var(--fondo-card);
+  color: var(--negro);
+  border: 1px solid var(--borde-suave);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: none;
+}
+
+.tarjeta-opcion:active {
+  background: var(--fondo-sutil);
+  transform: scale(0.98);
+}
+
+.tarjeta-opcion-icono {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--fondo-celeste);
+  color: var(--azul);
+  flex-shrink: 0;
+}
+
+.tarjeta-opcion-titulo {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.tarjeta-opcion-sub {
+  color: var(--texto-secundario);
+  font-size: 0.76rem;
+}
+
+.tarjeta-opcion.activo {
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  border-color: transparent;
+  color: white;
+}
+
+.tarjeta-opcion.activo:active {
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+}
+
+.tarjeta-opcion.activo .tarjeta-opcion-icono {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.tarjeta-opcion.activo .tarjeta-opcion-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tarjeta-opcion-ancha {
+  width: 100%;
+  margin-top: 16px;
+  padding: 18px 16px;
+}
+
+.tarjeta-opcion-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tarjeta-opcion-flecha {
+  width: 18px;
+  height: 18px;
+  color: var(--texto-terciario);
+  flex-shrink: 0;
+}
+
+.tarjeta-opcion-ancha.activo .tarjeta-opcion-icono {
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+/* El formulario de alta ya no es una tarjeta aparte: vive adentro de
+   .busqueda-card, justo debajo del botón "Agregar vehículo nuevo", para
+   que sea la misma tarjeta la que se estira hacia abajo en vez de
+   aparecer una nueva. */
+.form-desplegable {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde-suave);
+}
+
+.btn-buscar {
+  width: auto;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 0 20px;
+  align-self: stretch;
+}
+
+.recientes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.reciente-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 10px;
+  margin-top: 0;
+  box-shadow: none;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+
+.reciente-item:active {
+  background: var(--fondo-hover);
+  transform: scale(0.97);
+}
+
+.reciente-foto {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--fondo-esqueleto);
+}
+
+.reciente-foto-marca {
+  object-fit: contain;
+  padding: 6px;
+  background: var(--fondo-sutil-2);
+}
+
+.reciente-foto-vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-terciario);
+}
+
+.reciente-foto-vacia svg {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.reciente-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reciente-codigo {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.reciente-sub {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reciente-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.reciente-fecha {
+  color: var(--texto-terciario);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.icono-flecha-reciente {
+  width: 16px;
+  height: 16px;
+  color: var(--texto-terciario);
+  flex-shrink: 0;
+}
+
+.reciente-item,
+.resultado-item {
+  transition: opacity 0.15s, transform 0.1s;
+  animation: aparecer-tarjeta 0.25s ease-out backwards;
+}
+
+@keyframes aparecer-tarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tarjeta-cargando {
+  opacity: 0.6;
+}
+
+.contenedor {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+#vista-login {
+  min-height: calc(100vh - 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-hero {
+  padding: 8px 4px;
+  text-align: center;
+}
+
+/* La tarjeta de login vive siempre sobre la foto de fondo, con vidrio
+   esmerilado claro -- se mantiene igual en los dos temas a propósito
+   (no tiene sentido un login "oscuro" sobre una foto oscura), por eso
+   fija acá los mismos tokens que usa el tema claro para todo lo que
+   está adentro. */
+.login-card {
+  --negro: #111111;
+  --texto-secundario: #667085;
+  --texto-terciario: #98a2b3;
+  --fondo-card: #ffffff;
+  --fondo-sutil: #f4f6f8;
+  --borde: #eef0f3;
+  --borde-suave: #eaecf0;
+  --borde-fuerte: #d0d5dd;
+  --verde: #067647;
+  --rojo: #b42318;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 32px 24px;
+  margin: 28px 0 8px;
+  box-shadow: 0 12px 32px rgba(4, 30, 50, 0.3);
+}
+
+.login-card .subtitulo {
+  color: var(--texto-secundario);
+}
+
+.login-ojo {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--azul);
+  margin: 0;
+}
+
+.login-titulo {
+  font-family: 'Rajdhani', 'Inter', -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 4px 0 2px;
+  color: var(--negro);
+}
+
+.login-card .subtitulo {
+  text-align: center;
+}
+
+.input-agrupado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 8px 16px;
+  margin-top: 16px;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.input-agrupado:focus-within {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(var(--azul-rgb), 0.15);
+  background: var(--fondo-card);
+}
+
+.input-agrupado .icono-input {
+  width: 20px;
+  height: 20px;
+  color: var(--texto-terciario);
+  flex-shrink: 0;
+}
+
+.input-textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-textos label {
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.input-agrupado .input-textos input {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  border-radius: 0;
+  color: var(--negro);
+}
+
+.input-agrupado .input-textos input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.btn-ojo {
+  width: auto;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px;
+  background: transparent;
+  color: var(--texto-terciario);
+  box-shadow: none;
+}
+
+.btn-ojo:active {
+  background: transparent;
+  transform: none;
+}
+
+.btn-ojo svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.login-recordar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 20px;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-recordar input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--azul);
+}
+
+.login-mantener {
+  margin-top: -8px;
+}
+
+.login-ayuda {
+  margin: 14px 0 0;
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.login-cancelar-cambio {
+  width: 100%;
+  margin-top: 8px;
+  background: transparent;
+  color: var(--texto-secundario);
+  box-shadow: none;
+}
+
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+}
+
+.icono-flecha {
+  width: 18px;
+  height: 18px;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.subtitulo {
+  color: var(--texto-secundario);
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 10px;
+  background: var(--fondo-card);
+  color: var(--negro);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(var(--azul-rgb), 0.15);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: var(--azul);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+button:active {
+  background: var(--azul-oscuro);
+  transform: scale(0.99);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Para usar como <a>, que no hereda el estilo base de button{} */
+.btn-enlace {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.btn-enlace:active {
+  transform: scale(0.99);
+}
+
+.btn-neutro {
+  background: var(--fondo-sutil-2);
+  color: var(--negro);
+  border: 1px solid var(--borde-fuerte);
+  box-shadow: none;
+}
+
+
+
+
+
+.btn-outline {
+  background: transparent;
+  color: var(--azul);
+  border: 1.5px solid var(--azul);
+  box-shadow: none;
+}
+
+
+
+.btn-cancelar {
+  background: transparent;
+  color: var(--texto-secundario);
+  border: 1px solid var(--borde-fuerte);
+  width: auto;
+  padding: 8px 14px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+
+
+
+.btn-cancelar.claro {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.6);
+  margin-top: 20px;
+}
+
+.error {
+  color: var(--rojo);
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.vacio {
+  color: var(--texto-secundario);
+  text-align: center;
+  padding: 16px 0;
+}
+
+.buscar {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin-top: 16px;
+}
+
+.buscar .input-agrupado {
+  flex: 1;
+  margin-top: 0;
+}
+
+.ficha {
+  margin-top: 24px;
+  background: var(--fondo-card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--sombra-card);
+}
+
+
+
+.dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.dato:last-child {
+  border-bottom: none;
+}
+
+
+
+.dato-valor {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Observaciones puede tener texto largo: en vez de una fila etiqueta/valor
+   en una sola línea (que lo corta), pasa a un bloque vertical que hace
+   salto de línea normal. */
+#fila-observaciones {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+#fila-observaciones .dato-valor {
+  text-align: left;
+  font-weight: 500;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badge-azul {
+  background: var(--badge-azul-bg);
+  color: var(--badge-azul-color);
+}
+
+.badge-celeste {
+  background: var(--badge-celeste-bg);
+  color: var(--badge-celeste-color);
+}
+
+.badge-gris {
+  background: var(--badge-gris-bg);
+  color: var(--badge-gris-color);
+}
+
+.badge-verde {
+  background: var(--badge-verde-bg);
+  color: var(--badge-verde-color);
+}
+
+.badge-rojo {
+  background: var(--badge-rojo-bg);
+  color: var(--badge-rojo-color);
+}
+
+.resultados {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resultado-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 10px;
+  margin-top: 0;
+  box-shadow: none;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+
+.resultado-item:active {
+  background: var(--fondo-hover);
+  transform: scale(0.97);
+}
+
+.resultado-skeleton {
+  pointer-events: none;
+}
+
+@keyframes pulso-skeleton {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.skeleton-bloque {
+  background: var(--fondo-esqueleto);
+  border-radius: 6px;
+  animation: pulso-skeleton 1.1s ease-in-out infinite;
+}
+
+.skeleton-foto {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.skeleton-linea {
+  height: 12px;
+}
+
+.skeleton-linea-larga {
+  width: 65%;
+}
+
+.skeleton-linea-corta {
+  width: 40%;
+  margin-top: 8px;
+}
+
+.resultado-item.activo {
+  background: var(--fondo-celeste);
+  border-color: var(--azul);
+}
+
+/* La ficha desplegada inline en los resultados no necesita su propio
+   botón de "volver" -- tocar la tarjetita de nuevo la cierra. */
+#resultados-lista #btn-volver-buscar {
+  display: none;
+}
+
+.resultado-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.resultado-dueno {
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resultado-sub {
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resultado-codigo {
+  color: var(--texto-terciario);
+  font-size: 0.72rem;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resultado-item .badge {
+  flex-shrink: 0;
+}
+
+select {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 10px;
+  background: var(--fondo-card);
+  color: var(--negro);
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+label.check input {
+  width: auto;
+}
+
+#btn-informe {
+  margin-top: 20px;
+}
+
+#btn-editar-admin {
+  margin-top: 10px;
+}
+
+
+
+
+
+.seccion-titulo {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--negro);
+  margin-bottom: 6px;
+}
+
+
+
+.lista-autorizados {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.lista-autorizados li {
+  padding: 4px 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.lista-autorizados li .autorizado-dni {
+  display: block;
+  font-weight: 400;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.lista-autorizados:empty::after {
+  content: 'Ninguno cargado';
+  display: block;
+  text-align: right;
+  color: var(--texto-secundario);
+  font-weight: 400;
+  padding: 4px 0;
+}
+
+.agregar-autorizado {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.lista-pagos {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.lista-pagos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.lista-pagos li:last-child {
+  border-bottom: none;
+}
+
+.lista-pagos .pago-fecha {
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+  display: block;
+}
+
+.lista-pagos .pago-monto {
+  font-weight: 600;
+}
+
+.lista-pagos a {
+  color: var(--azul);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lista-pagos:empty::after {
+  content: 'Sin pagos registrados';
+  display: block;
+  color: var(--texto-secundario);
+  font-weight: 400;
+  padding: 4px 0;
+}
+
+
+
+
+
+
+
+.comprobante-cargado {
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.agregar-autorizado input {
+  flex: 1;
+}
+
+.agregar-autorizado button {
+  width: auto;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.lista-servicios {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.lista-servicios li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.lista-servicios li:last-child {
+  border-bottom: none;
+}
+
+.lista-servicios .servicio-fecha {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.lista-servicios .servicio-descripcion {
+  font-weight: 600;
+}
+
+.lista-servicios:empty::after {
+  content: 'Sin servicios registrados';
+  display: block;
+  color: var(--texto-secundario);
+  font-weight: 400;
+  padding: 4px 0;
+}
+
+.agregar-servicio {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.agregar-servicio input {
+  flex: 1;
+}
+
+.agregar-servicio button {
+  width: auto;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+
+
+.switch-retiro {
+  position: relative;
+  display: flex;
+  background: var(--borde-suave);
+  border-radius: 8px;
+  padding: 4px;
+  margin-top: 6px;
+}
+
+.switch-retiro::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background: var(--azul);
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.switch-retiro.retirado::before {
+  transform: translateX(100%);
+}
+
+.switch-opcion {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  padding: 10px;
+  background: transparent;
+  color: var(--texto-secundario);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
+}
+
+.switch-opcion.activa {
+  color: white;
+}
+
+.foto-vehiculo {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+#btn-foto {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.subtitulo-form {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.volver {
+  width: auto;
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--azul);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(10px);
+  background: #111827;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  max-width: calc(100% - 32px);
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast svg {
+  width: 18px;
+  height: 18px;
+  color: #4ade80;
+  flex-shrink: 0;
+}
+
+
+/* ---------------------------------------------------------------
+   Reordenamiento de botones (septiembre 2026)
+   --------------------------------------------------------------- */
+
+/* Barra de acciones: queda pegada abajo de la pantalla mientras la
+   ficha o el formulario están a la vista, al alcance del pulgar.
+   Secundario a la izquierda, principal a la derecha. */
+.barra-acciones {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  margin: 20px -20px -20px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: var(--fondo-card);
+  border-top: 1px solid var(--borde-suave);
+  border-radius: 0 0 16px 16px;
+}
+
+.form-desplegable .barra-acciones {
+  margin: 20px -18px -18px;
+  padding-left: 18px;
+  padding-right: 18px;
+  border-radius: 0 0 24px 24px;
+}
+
+.barra-acciones button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barra-acciones button {
+  white-space: nowrap;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.barra-acciones button[type="submit"],
+.barra-acciones button:not(.btn-outline):not(.btn-cancelar) {
+  flex: 1.6;
+}
+
+/* En la barra el secundario va sin ícono, para que el texto entre en
+   una línea en pantallas chicas. */
+.barra-acciones .btn-outline .icono-btn {
+  display: none;
+}
+
+/* Si el secundario no entra en una línea (celulares angostos), que
+   parta en dos en vez de desbordarse. */
+.barra-acciones .btn-outline {
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* Estos dos tenían margen propio por ID de cuando iban apilados. */
+.barra-acciones #btn-informe,
+.barra-acciones #btn-editar-admin {
+  margin-top: 0;
+}
+
+.barra-acciones .btn-cancelar {
+  padding: 14px;
+  font-size: 1rem;
+}
+
+.barra-acciones button[hidden] {
+  display: none;
+}
+
+/* WhatsApp al lado del dato que lo motiva, más chico que una acción
+   principal. */
+.btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+/* Sin foto: un espacio punteado con las dos opciones adentro, en vez
+   de dos botones sueltos arriba de los datos. */
+.foto-vacia {
+  flex-wrap: wrap;
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1.5px dashed var(--borde-fuerte);
+  border-radius: 14px;
+  background: var(--fondo-sutil);
+}
+
+
+
+.foto-vacia .btn-neutro {
+  background: var(--fondo-card);
+}
+
+/* Encabezado de ficha con "volver" a la izquierda y un ícono de acción
+   a la derecha. */
+.ficha-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ficha-top .volver {
+  margin-bottom: 0;
+}
+
+
+
+
+
+
+
+/* Accesos rápidos: nuevo / temporal / temporales en una sola fila de
+   tarjetas compactas, para que "Vehículos recientes" quede más arriba. */
+.accesos-rapidos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.accesos-rapidos .tarjeta-opcion-ancha {
+  margin-top: 0;
+  padding: 12px 8px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.accesos-rapidos .tarjeta-opcion-textos {
+  align-items: center;
+}
+
+.accesos-rapidos .tarjeta-opcion-flecha {
+  display: none;
+}
+
+.accesos-rapidos .tarjeta-opcion-titulo {
+  font-size: 0.85rem;
+}
+
+.accesos-rapidos .tarjeta-opcion-sub {
+  font-size: 0.7rem;
+}
+
+
+/* ---------------------------------------------------------------
+   Navegación nueva — Fase 1: barra de abajo, pestañas y transiciones
+   --------------------------------------------------------------- */
+
+:root {
+  --nav-activo: var(--azul);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --nav-activo: var(--azul-modo-oscuro);
+  }
+}
+
+:root[data-tema="oscuro"] {
+  --nav-activo: var(--azul-modo-oscuro);
+}
+
+/* Las tres tarjetas de accesos quedan en el HTML (el (+) de la barra
+   usa sus botones por dentro) pero ya no se muestran. */
+.accesos-rapidos {
+  display: none;
+}
+
+/* Lugar para que la barra no tape lo último de la lista. */
+#vista-ficha .contenedor,
+.contenedor {
+  padding-bottom: 120px;
+}
+
+.barra-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 456px;
+  margin: 0 auto;
+  height: 68px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  background: var(--fondo-card);
+  border: 1px solid var(--borde-suave);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18);
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+}
+
+.en-detalle .barra-nav {
+  transform: translateY(150%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-item {
+  width: auto;
+  min-width: 72px;
+  min-height: 52px;
+  margin: 0;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: none;
+  transition: color 0.15s, transform 0.1s;
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item.activo {
+  color: var(--nav-activo);
+}
+
+.nav-item:active {
+  background: transparent;
+  transform: scale(0.94);
+}
+
+
+
+
+
+
+
+/* Pestaña Temporales: se oculta el buscador y los recientes. */
+.titulo-tab-temporales {
+  display: none;
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.tab-temporales .titulo-tab-temporales {
+  display: block;
+}
+
+.tab-temporales .opciones-busqueda,
+.tab-temporales #form-buscar,
+.tab-temporales #recientes-seccion {
+  display: none;
+}
+
+.tab-temporales #temporales-lista {
+  margin-top: 8px;
+}
+
+/* Transiciones entre pestañas (hacia el lado de la pestaña nueva) y
+   entrada de fichas/formularios desde la derecha. */
+@keyframes entrar-der {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes entrar-izq {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes empujar {
+  from { opacity: 0.4; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes subir {
+  from { transform: translate(-50%, 100%); }
+  to { transform: translate(-50%, 0); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anim-der {
+  animation: entrar-der 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.anim-izq {
+  animation: entrar-izq 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#vista-ficha .ficha:not([hidden]) {
+  animation: empujar 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hoja que sube desde abajo con el (+). */
+.hoja-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 10, 18, 0.55);
+  animation: aparecer 0.2s ease;
+}
+
+.hoja {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 61;
+  width: 100%;
+  max-width: 480px;
+  transform: translate(-50%, 0);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+  background: var(--fondo-card);
+  border: 1px solid var(--borde-suave);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  animation: subir 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hoja-manija {
+  align-self: center;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--borde-fuerte);
+}
+
+.hoja-titulo {
+  margin: 4px 0 4px;
+  font-size: 1.1rem;
+}
+
+.hoja-opcion {
+  width: 100%;
+  padding: 14px;
+}
+
+
+/* ---------------------------------------------------------------
+   Navegación nueva — Fase 2: ajustes (tema y salir) en una hoja
+   --------------------------------------------------------------- */
+
+/* En el login no hay barra de abajo: vuelve el margen de siempre. */
+body.login-activo .contenedor {
+  padding-bottom: 60px;
+}
+
+.hoja-usuario {
+  margin: -4px 0 6px;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.hoja-usuario:empty {
+  display: none;
+}
+
+.ajuste-fila {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--fondo-sutil);
+  color: var(--negro);
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.ajuste-fila svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--texto-secundario);
+}
+
+.ajuste-fila:active {
+  background: var(--fondo-hover);
+}
+
+.ajuste-salir,
+.ajuste-salir svg {
+  color: var(--rojo);
+}
+
+
+/* ---------------------------------------------------------------
+   Navegación nueva — Fase 3: Cobros, y alta sin buscador arriba
+   --------------------------------------------------------------- */
+
+/* Mientras se da de alta un vehículo, el buscador de arriba no va. */
+.en-alta .opciones-busqueda,
+.en-alta #form-buscar {
+  display: none;
+}
+
+.en-alta .form-desplegable {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Pestaña Cobros: igual que Temporales, sin buscador ni recientes. */
+.tab-cobros .opciones-busqueda,
+.tab-cobros #form-buscar,
+.tab-cobros #recientes-seccion {
+  display: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-contador {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #b42318;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.cobros-titulo {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.cobros-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+}
+
+.cobros-resumen[hidden] {
+  display: none;
+}
+
+.cobros-resumen-label {
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.cobros-total {
+  color: var(--rojo);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.cobros-cantidad {
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.cobro-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  animation: aparecer-tarjeta 0.25s ease-out backwards;
+}
+
+.cobro-item {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  box-shadow: none;
+}
+
+.cobro-item:active {
+  background: transparent;
+  transform: scale(0.98);
+}
+
+.cobro-monto {
+  color: var(--rojo);
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cobro-tarjeta .btn-wa {
+  margin: 0;
+}
+
+.cobro-sin-telefono {
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  padding-left: 60px;
+}
+
+
+/* ---------------------------------------------------------------
+   Navegación nueva — Fase 4: Estadísticas y campana de avisos
+   --------------------------------------------------------------- */
+
+/* Con cinco lugares en la barra, cada pestaña ocupa lo mismo. */
+.nav-item {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 2px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.tab-stats .opciones-busqueda,
+.tab-stats #form-buscar,
+.tab-stats #recientes-seccion {
+  display: none;
+}
+
+.btn-campana {
+  position: relative;
+}
+
+.campana-contador {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #b42318;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.stats-grilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-tile {
+  width: auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px;
+  text-align: left;
+  background: var(--fondo-sutil);
+  color: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.stat-tile-boton:active {
+  background: var(--fondo-hover);
+  transform: scale(0.98);
+}
+
+.stat-label {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+}
+
+.stat-numero {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stat-numero-chico {
+  font-size: 1.3rem;
+  padding: 5px 0 4px;
+}
+
+.stat-rojo {
+  color: var(--rojo);
+}
+
+.stat-sub {
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
+}
+
+.stat-bloque {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+}
+
+.stat-bloque-titulo {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.barra-fila {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 0.82rem;
+}
+
+.barra-etiqueta {
+  color: var(--negro);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barra-pista {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--borde-suave);
+  overflow: hidden;
+}
+
+.barra-relleno {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--azul-claro);
+}
+
+.barra-valor {
+  color: var(--texto-secundario);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.mov-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mov-lista li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 0.85rem;
+}
+
+.mov-lista li:last-child {
+  border-bottom: none;
+}
+
+.mov-hora {
+  color: var(--texto-secundario);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.mov-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.mov-usuario {
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
+}
+
+.stat-pie {
+  margin: 12px 0 0;
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Hoja de avisos: puede ser larga, así que scrollea adentro. */
+.hoja-alta {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.personal-ayuda,
+.personal-temporal p {
+  color: var(--texto-secundario);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.personal-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.personal-item {
+  padding: 12px;
+  border: 1px solid var(--borde-suave);
+  border-radius: 12px;
+  background: var(--fondo-sutil);
+}
+
+.personal-item strong,
+.personal-item small {
+  display: block;
+}
+
+.personal-item small {
+  color: var(--texto-secundario);
+  margin-top: 3px;
+}
+
+
+
+
+.personal-migrar {
+  font-size: 0.82rem;
+  padding: 8px 12px;
+}
+
+.personal-form {
+  border-top: 1px solid var(--borde-suave);
+  margin-top: 8px;
+  padding-top: 10px;
+}
+
+.personal-form h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.personal-form label {
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+.personal-form input,
+.personal-form select {
+  width: 100%;
+}
+
+.personal-form .btn-login {
+  margin-top: 16px;
+}
+
+.personal-temporal {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde-fuerte);
+}
+
+.personal-temporal code {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.avisos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.avisos-grupo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.avisos-grupo span {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--fondo-sutil-2);
+  color: var(--texto-secundario);
+  font-size: 0.75rem;
+}
+
+.aviso-item {
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--fondo-sutil);
+  color: var(--negro);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.aviso-item:active {
+  background: var(--fondo-hover);
+  transform: scale(0.98);
+}
+
+.aviso-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.aviso-vencido {
+  background: var(--rojo);
+}
+
+.aviso-por-vencer {
+  background: #d97706;
+}
+
+.aviso-afuera {
+  background: var(--azul-claro);
+}
+
+.aviso-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aviso-titulo {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.aviso-detalle {
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+}
+
+.aviso-mas {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+
+/* ---------------------------------------------------------------
+   Barra de abajo con burbuja deslizante: la pestaña activa sube dentro
+   de un círculo azul y la barra tiene una muesca curva debajo; los dos
+   viajan juntos hasta la pestaña que tocás.
+   --------------------------------------------------------------- */
+
+@property --nav-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 48px;
+}
+
+.barra-nav {
+  --nav-x: 48px;
+  --radio-burbuja: 27px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  filter: drop-shadow(0 6px 18px rgba(16, 24, 40, 0.18)) drop-shadow(0 1px 1px rgba(16, 24, 40, 0.08));
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, --nav-x 0.45s cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .barra-nav {
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.18));
+  }
+}
+
+:root[data-tema="oscuro"] .barra-nav {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.18));
+}
+
+.nav-sin-anim,
+.nav-sin-anim .nav-burbuja {
+  transition: none !important;
+}
+
+/* El fondo de la barra, con la muesca recortada donde está la burbuja. */
+.nav-fondo {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: var(--fondo-card);
+  -webkit-mask: radial-gradient(circle calc(var(--radio-burbuja) + 8px) at var(--nav-x) 2px, transparent calc(var(--radio-burbuja) + 7px), #000 calc(var(--radio-burbuja) + 8.5px));
+  mask: radial-gradient(circle calc(var(--radio-burbuja) + 8px) at var(--nav-x) 2px, transparent calc(var(--radio-burbuja) + 7px), #000 calc(var(--radio-burbuja) + 8.5px));
+  pointer-events: none;
+}
+
+.nav-burbuja {
+  position: absolute;
+  top: calc(2px - var(--radio-burbuja));
+  left: calc(var(--nav-x) - var(--radio-burbuja));
+  width: calc(var(--radio-burbuja) * 2);
+  height: calc(var(--radio-burbuja) * 2);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  box-shadow: 0 6px 16px rgba(var(--azul-rgb), 0.4);
+  pointer-events: none;
+}
+
+.nav-item {
+  position: relative;
+  z-index: 1;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+
+.nav-icono {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), color 0.2s ease;
+}
+
+.nav-icono svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-texto {
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+/* La activa: el ícono sube al centro de la burbuja y se pone blanco. */
+.nav-item.activo .nav-icono {
+  transform: translateY(-27px);
+  color: white;
+}
+
+.nav-item.activo .nav-texto {
+  color: var(--nav-activo);
+  font-weight: 700;
+}
+
+.nav-item:not(.activo) .nav-icono {
+  color: var(--texto-secundario);
+}
+
+/* El contador rojo de Cobros viaja con el ícono. */
+.nav-contador {
+  top: -6px;
+  right: -10px;
+}
+
+/* "Nuevo" no es una pestaña: su ícono va en un cuadradito azul. */
+.nav-item-nuevo .nav-icono {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  color: white !important;
+}
+
+.nav-item-nuevo .nav-icono svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-item-nuevo .nav-texto {
+  color: var(--texto-secundario);
+}
+
+
+/* ---------------------------------------------------------------
+   La barra de abajo queda siempre en pantalla (también en fichas y
+   formularios). La barra de Guardar/Cancelar se apoya justo arriba.
+   --------------------------------------------------------------- */
+
+.en-detalle .barra-nav {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body:not(.login-activo) .barra-acciones {
+  bottom: calc(106px + env(safe-area-inset-bottom));
+  border-radius: 16px;
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+/* Textos largos ("Guardar y generar código") parten en dos líneas en
+   vez de salirse del botón. */
+.barra-acciones button[type="submit"] {
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* "Nuevo" marcado (alta abierta): el ícono va dentro de la burbuja. */
+.nav-item-nuevo.activo .nav-icono {
+  background: transparent;
+}
+
+.nav-item-nuevo.activo .nav-texto {
+  color: var(--nav-activo);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------
+   Toque en el celular: sin el rectángulo celeste que pinta el
+   navegador. En su lugar, el botón se achica apenas y en la barra
+   de abajo se ilumina el ícono y el texto de la pestaña tocada.
+   --------------------------------------------------------------- */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* El contorno de foco queda solo para teclado (Tab), no al tocar. */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.nav-item:active {
+  transform: none;
+}
+
+.nav-item:active .nav-icono {
+  transform: scale(0.86);
+  color: var(--nav-activo);
+}
+
+.nav-item.activo:active .nav-icono {
+  transform: translateY(-27px) scale(0.9);
+  color: white;
+}
+
+.nav-item:active .nav-texto {
+  color: var(--nav-activo);
+}
+
+.nav-item-nuevo:not(.activo):active .nav-icono {
+  color: white;
+}
+
+.nav-icono {
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), color 0.15s ease;
+}
+
+.nav-item:active .nav-icono {
+  transition-duration: 0.12s;
+}
+
+/* ---------------------------------------------------------------
+   Barra de abajo firme en Android: el efecto de "estirar" al llegar
+   al borde del scroll (Android 12+) movía por un instante la barra
+   hacia abajo. Se desactiva ese efecto (el deslizar para actualizar
+   de la app es propio, no depende de él) y la barra va en su propia
+   capa para que el navegador no la reacomode al cambiar el contenido.
+   --------------------------------------------------------------- */
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+.barra-nav,
+.en-detalle .barra-nav {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ---------------------------------------------------------------
+   Causa real del salto de la barra en Android: la animación de
+   cambio de pestaña desliza el contenido 28px de costado; por un
+   instante eso asoma por el borde derecho de la pantalla y Chrome
+   agranda la página para que entre, bajando la barra fija ~25px.
+   Se recorta lo que asome (clip no rompe las barras "sticky").
+   En pantallas anchas no hace falta: el contenido está centrado.
+   --------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .contenedor {
+    overflow-x: clip;
+  }
+}
+
+/* ---------------------------------------------------------------
+   En los formularios la barra Cancelar/Guardar va al final, en su
+   lugar, sin quedar flotando: flotando tapaba los últimos campos
+   (en el alta de temporal cortaba el "Tipo" y escondía la fecha).
+   La que queda fija abajo es la de la ficha (Editar / Informe).
+   --------------------------------------------------------------- */
+
+form .barra-acciones,
+body:not(.login-activo) form .barra-acciones {
+  position: static;
+  margin: 24px 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.form-desplegable .barra-acciones {
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------
+   Detalles de la revisión general
+   --------------------------------------------------------------- */
+
+/* Autorizados: el nombre ocupa todo el ancho; abajo DNI + Agregar
+   (antes los tres en una fila cortaban "Nombre completo"). */
+.agregar-autorizado {
+  flex-wrap: wrap;
+}
+
+.agregar-autorizado #auth-nombre {
+  flex: 1 1 100%;
+}
+
+.agregar-autorizado #auth-dni {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* En la ficha de un temporal no queda vacía arriba la tarjeta con el
+   título "Vehículos temporales". */
+.tab-temporales .busqueda-card:has(#temporales-lista[hidden]) .titulo-tab-temporales {
+  display: none;
+}
+
+.tab-temporales .busqueda-card:has(#temporales-lista[hidden]):not(:has(.form-desplegable:not([hidden]))):not(:has(.error:not(:empty))) {
+  display: none;
+}
+
+/* Al saltar a un formulario, que no quede pegado al borde de arriba. */
+#vista-ficha .ficha {
+  scroll-margin-top: 12px;
+}
+
+/* ---------------------------------------------------------------
+   Código / Dueño: el celeste se desliza de una opción a la otra como
+   una gota. El borde que va adelante sale primero y el de atrás lo
+   alcanza un instante después, así se estira y se vuelve a juntar.
+   --------------------------------------------------------------- */
+
+.opciones-busqueda {
+  position: relative;
+}
+
+.opciones-indicador {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: calc(50% + 5px);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  box-shadow: 0 6px 16px rgba(var(--azul-rgb), 0.3);
+  pointer-events: none;
+  /* Volviendo a "Código" (hacia la izquierda): sale primero el borde
+     izquierdo, el derecho lo sigue. */
+  transition:
+    left 0.32s cubic-bezier(0.3, 0.9, 0.3, 1.1),
+    right 0.34s cubic-bezier(0.3, 0.9, 0.3, 1.1) 0.1s,
+    transform 0.34s ease;
+}
+
+.opciones-busqueda:has(#tab-dueno.activo) .opciones-indicador {
+  left: calc(50% + 5px);
+  right: 0;
+  /* Yendo a "Dueño" (hacia la derecha): sale primero el borde derecho. */
+  transition:
+    right 0.32s cubic-bezier(0.3, 0.9, 0.3, 1.1),
+    left 0.34s cubic-bezier(0.3, 0.9, 0.3, 1.1) 0.1s,
+    transform 0.34s ease;
+}
+
+/* Las dos opciones dejan ver la gota por detrás. */
+.opciones-busqueda .tarjeta-opcion,
+.opciones-busqueda .tarjeta-opcion.activo,
+.opciones-busqueda .tarjeta-opcion.activo:active {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  transition: color 0.25s ease 0.08s, border-color 0.25s ease, transform 0.1s;
+}
+
+.opciones-busqueda .tarjeta-opcion.activo {
+  border-color: transparent;
+}
+
+.opciones-busqueda .tarjeta-opcion .tarjeta-opcion-icono,
+.opciones-busqueda .tarjeta-opcion .tarjeta-opcion-sub {
+  transition: background-color 0.25s ease 0.08s, color 0.25s ease 0.08s;
+}
+
+/* Gota v2: el movimiento lo hace app.js (animación con forma de gota);
+   acá solo queda la posición final de cada opción, sin transición. */
+.opciones-indicador,
+.opciones-busqueda:has(#tab-dueno.activo) .opciones-indicador {
+  transition: none;
+  will-change: transform, border-radius;
+}
+
+.opciones-busqueda.gota-viajando .tarjeta-opcion {
+  border-color: transparent;
+}
+
+
+/* ---------------------------------------------------------------
+   Fotos: siempre en el mismo formato (16:10) y un recortador para
+   elegir qué parte se ve antes de guardarla.
+   --------------------------------------------------------------- */
+
+.foto-vehiculo {
+  aspect-ratio: 16 / 10;
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+body.recortando {
+  overflow: hidden;
+}
+
+.recorte-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 10, 18, 0.82);
+  animation: aparecer 0.2s ease;
+}
+
+.recorte-panel {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 16px;
+  background: var(--fondo-card);
+  border: 1px solid var(--borde-suave);
+  border-radius: 24px;
+}
+
+.recorte-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.recorte-ayuda {
+  margin: -8px 0 0;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.recorte-marco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.recorte-marco:active {
+  cursor: grabbing;
+}
+
+.recorte-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Líneas de tercios para ayudar a encuadrar. */
+.recorte-guia {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+  background:
+    linear-gradient(to right, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.35) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.35) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.35) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.35) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.35) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.35) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.35) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.35) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+
+.recorte-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--texto-secundario);
+}
+
+.recorte-zoom svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.recorte-zoom input {
+  flex: 1;
+  accent-color: var(--azul);
+}
+
+.recorte-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.recorte-acciones button {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recorte-acciones .btn-cancelar {
+  padding: 14px;
+  font-size: 1rem;
+}
+
+.recorte-acciones .recorte-usar {
+  flex: 1.6;
+}
+
+
+/* Editar datos: la foto actual y el botón para ajustar su encuadre. */
+.foto-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.foto-admin label {
+  margin: 0;
+}
+
+.foto-admin-vista {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--fondo-esqueleto);
+}
+
+.foto-admin .btn-neutro {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===============================================================
+   COMPUTADORA (1024px o más): menú lateral a la izquierda, contenido
+   más ancho y "lista + ficha" lado a lado. En el celular no cambia nada.
+   =============================================================== */
+
+@media (min-width: 1024px) {
+  /* --- Menú lateral (es la misma barra de abajo, acomodada) --- */
+  .barra-nav,
+  .en-detalle .barra-nav {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 232px;
+    height: auto;
+    max-width: none;
+    margin: 0;
+    padding: 24px 14px;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 4px;
+    border-radius: 0;
+    background: var(--fondo-card);
+    border-right: 1px solid var(--borde-suave);
+    filter: none;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .barra-nav::before {
+    content: '';
+    order: -2;
+    display: block;
+    height: 44px;
+    margin: 0 8px 20px;
+    background: url('assets/logo-isotipo.png') left center / contain no-repeat;
+  }
+
+  .nav-fondo,
+  .nav-burbuja {
+    display: none;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .nav-item .nav-icono,
+  .nav-item.activo .nav-icono,
+  .nav-item.activo:active .nav-icono,
+  .nav-item:active .nav-icono {
+    transform: none;
+  }
+
+  .nav-item.activo {
+    background: var(--fondo-celeste);
+  }
+
+  .nav-item.activo .nav-icono {
+    color: var(--nav-activo);
+  }
+
+  .nav-item:hover:not(.activo) {
+    background: var(--fondo-hover);
+  }
+
+  /* "Nuevo" arriba de todo, como botón principal. */
+  .nav-item-nuevo {
+    order: -1;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+    justify-content: center;
+  }
+
+  .nav-item-nuevo .nav-icono {
+    background: transparent;
+  }
+
+  .nav-item-nuevo .nav-texto,
+  .nav-item-nuevo.activo .nav-texto {
+    color: white;
+  }
+
+  .nav-item-nuevo.activo,
+  .nav-item-nuevo:hover:not(.activo) {
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+  }
+
+  .nav-contador {
+    top: -4px;
+    right: -8px;
+  }
+
+  /* --- Contenido a la derecha del menú --- */
+  body:not(.login-activo) .contenedor {
+    max-width: none;
+    margin-left: 232px;
+    padding: 28px 36px 48px;
+  }
+
+  #vista-ficha {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(360px, 420px) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  #vista-ficha > * {
+    min-width: 0;
+  }
+
+  .ficha-hero {
+    grid-column: 1 / -1;
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 24px 28px 64px;
+    border-radius: 24px;
+    background-position: center 40%;
+  }
+
+  .ficha-hero-contenido {
+    max-width: none;
+    padding: 0;
+  }
+
+  .pull-refresh-indicador {
+    display: none;
+  }
+
+  .busqueda-card {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #recientes-seccion {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #detalle-vehiculo,
+  #detalle-temporal {
+    grid-column: 2;
+    grid-row: 2 / span 30;
+    margin-top: -40px;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    border-radius: 16px;
+    z-index: 1;
+  }
+
+  #detalle-vehiculo .ficha,
+  #detalle-temporal .ficha {
+    margin-top: 0;
+  }
+
+  /* Sin ficha abierta, los recientes ocupan la derecha. */
+  #vista-ficha:not(:has(#detalle-vehiculo:not([hidden]))):not(:has(#detalle-temporal:not([hidden]))) #recientes-seccion {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -40px;
+  }
+
+  #vista-ficha:not(:has(#detalle-vehiculo:not([hidden]))):not(:has(#detalle-temporal:not([hidden]))) .recientes-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Cobros, Estadísticas y las altas usan todo el ancho. */
+  .tab-cobros .busqueda-card,
+  .tab-stats .busqueda-card,
+  .en-alta .busqueda-card {
+    grid-column: 1 / -1;
+  }
+
+  .stats-grilla {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #stats-contenido {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  #stats-contenido > .stats-grilla,
+  #stats-contenido > .stat-pie {
+    grid-column: 1 / -1;
+  }
+
+  #stats-contenido > .stat-bloque:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  
+  #cobros-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Los formularios de alta: una columna, pero sin estirarse de más. */
+  .en-alta .form-desplegable {
+    max-width: 720px;
+  }
+
+  /* La barra Editar/Informe queda al pie de la ficha (no hay barra abajo). */
+  body:not(.login-activo) .barra-acciones {
+    bottom: 0;
+  }
+
+  /* Paneles (Nuevo, Ajustes, Avisos): ventanas centradas. */
+  .hoja {
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    max-width: 440px;
+    transform: translate(-50%, -50%);
+    border-radius: 24px;
+    border-bottom: 1px solid var(--borde-suave);
+    padding-bottom: 24px;
+    animation: hoja-escritorio 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .hoja-manija {
+    display: none;
+  }
+
+  @keyframes hoja-escritorio {
+    from { opacity: 0; transform: translate(-50%, -46%) scale(0.97); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+  }
+
+  /* Pasar el mouse. */
+  .resultado-item,
+  .reciente-item,
+  .aviso-item,
+  .cobro-item,
+  .stat-tile-boton,
+  .tarjeta-opcion {
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  .resultado-item:hover,
+  .reciente-item:hover,
+  .aviso-item:hover,
+  .stat-tile-boton:hover {
+    background: var(--fondo-hover);
+    cursor: pointer;
+  }
+
+  .opciones-busqueda .tarjeta-opcion:not(.activo):hover {
+    border-color: var(--borde-fuerte);
+  }
+
+  button:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* Tablet: una columna más ancha. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .contenedor {
+    max-width: 680px;
+  }
+
+  .ficha-hero-contenido {
+    max-width: 680px;
+  }
+
+  .stats-grilla {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .barra-nav {
+    max-width: 560px;
+  }
+}
+
+/* ===============================================================
+   Menú lateral v2 (computadora): panel oscuro de marca, con el logo
+   completo arriba, "Nuevo" como acción principal, las secciones con
+   una marca de color en la activa y la persona abajo con la campana
+   y los ajustes. Queda oscuro en los dos temas, como la foto del
+   encabezado, para que el logo blanco siempre se lea.
+   =============================================================== */
+
+.nav-usuario {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .barra-nav,
+  .en-detalle .barra-nav {
+    width: 248px;
+    padding: 28px 16px 20px;
+    gap: 2px;
+    background:
+      radial-gradient(120% 60% at 0% 0%, rgba(21, 150, 224, 0.16), transparent 60%),
+      linear-gradient(180deg, #0d1c2e 0%, #08121e 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e8eef5;
+  }
+
+  /* Logo completo arriba. */
+  .barra-nav::before {
+    order: -3;
+    height: 40px;
+    margin: 4px 90px 26px 6px;
+    background: url('assets/logo-completo-blanco.png') left center / contain no-repeat;
+  }
+
+  /* Nuevo: botón principal, con aire debajo. */
+  .nav-item-nuevo {
+    order: -2;
+    margin-bottom: 22px;
+    min-height: 46px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(var(--azul-rgb), 0.35);
+  }
+
+  .nav-item-nuevo .nav-texto {
+    font-weight: 700;
+  }
+
+  /* Secciones. */
+  .nav-item:not(.nav-item-nuevo) {
+    position: relative;
+    min-height: 44px;
+    padding: 10px 14px 10px 16px;
+    border-radius: 10px;
+    color: rgba(232, 238, 245, 0.68);
+  }
+
+  .nav-item:not(.nav-item-nuevo) .nav-texto {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .nav-item:not(.nav-item-nuevo) .nav-icono,
+  .nav-item:not(.nav-item-nuevo):not(.activo) .nav-icono {
+    position: static;
+    color: inherit;
+  }
+
+  .nav-item:not(.nav-item-nuevo):hover:not(.activo) {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+  }
+
+  .nav-item.activo:not(.nav-item-nuevo) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .nav-item.activo:not(.nav-item-nuevo) .nav-icono,
+  .nav-item.activo:not(.nav-item-nuevo) .nav-texto {
+    color: #ffffff;
+  }
+
+  /* Marca de la sección activa: una línea celeste a la izquierda. */
+  .nav-item:not(.nav-item-nuevo)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 3px;
+    background: #4fb8f0;
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+  }
+
+  .nav-item.activo:not(.nav-item-nuevo)::before {
+    transform: scaleY(1);
+  }
+
+  /* El número de Cobros, como etiqueta a la derecha. */
+  .nav-item .nav-contador {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+  }
+
+  /* Abajo: quién está usando la app. */
+  .nav-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 14px 6px 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    min-width: 0;
+  }
+
+  .nav-usuario-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+    color: white;
+    font-weight: 700;
+  }
+
+  .nav-usuario-textos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .nav-usuario-nombre {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-usuario-rol {
+    color: rgba(232, 238, 245, 0.6);
+    font-size: 0.75rem;
+  }
+
+  /* La campana y los ajustes pasan del encabezado al menú, junto al logo. */
+  .ficha-hero-acciones {
+    position: fixed;
+    left: 166px;
+    top: 30px;
+    z-index: 51;
+    gap: 6px;
+  }
+
+  .ficha-hero-acciones .btn-hero-tema {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .ficha-hero-acciones .btn-hero-tema:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* El encabezado ya no repite el logo: queda como saludo. */
+  .ficha-hero-logo {
+    display: none;
+  }
+
+  .ficha-hero-top {
+    display: block;
+    height: 0;
+  }
+
+  .ficha-hero-usuario {
+    margin-top: 0;
+  }
+
+  .ficha-hero {
+    padding: 28px 32px 72px;
+  }
+
+  .ficha-hero .avatar-empleado {
+    display: none;
+  }
+
+  .ficha-hero-hola {
+    font-size: 0.9rem;
+  }
+
+  .ficha-hero-nombre {
+    font-size: 1.6rem;
+  }
+
+  body:not(.login-activo) .contenedor {
+    margin-left: 248px;
+  }
+}
+
+
+/* ---------------------------------------------------------------
+   Estadísticas: selector General | Temporales y la vista de temporales
+   --------------------------------------------------------------- */
+
+.segmento {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  margin-bottom: 14px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+}
+
+.segmento-indicador {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  box-shadow: 0 4px 12px rgba(var(--azul-rgb), 0.3);
+  pointer-events: none;
+}
+
+.segmento:has(#stats-ver-temporales.activo) .segmento-indicador {
+  left: 50%;
+}
+
+.segmento-opcion {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  margin: 0;
+  padding: 10px 8px;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: none;
+  transition: color 0.2s ease 0.08s;
+}
+
+.segmento-opcion.activo {
+  color: white;
+}
+
+.segmento-opcion:active {
+  background: transparent;
+}
+
+.mes-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mes-nombre {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.mes-flecha {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  color: var(--negro);
+  box-shadow: none;
+}
+
+.mes-flecha svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mes-flecha:disabled {
+  opacity: 0.35;
+}
+
+.stat-bloque-nota {
+  color: var(--texto-secundario);
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.estadias-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.estadia-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.estadia-fila:last-child {
+  border-bottom: none;
+}
+
+.estadia-fecha {
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  width: 42px;
+}
+
+.estadia-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.estadia-dueno {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.estadia-sub {
+  color: var(--texto-secundario);
+  font-size: 0.78rem;
+}
+
+.estadia-monto {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  #stats-temporales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  #stats-temporales[hidden] {
+    display: none;
+  }
+
+  #stats-temporales > .mes-selector,
+  #stats-temporales > .stats-grilla,
+  #stats-temporales > .stat-bloque-ancho,
+  #stats-temporales > .stat-pie,
+  #stats-temporales > .vacio {
+    grid-column: 1 / -1;
+  }
+
+  .segmento {
+    max-width: 360px;
+  }
+
+  .mes-selector {
+    justify-content: flex-start;
+  }
+
+  .mes-nombre {
+    min-width: 180px;
+    text-align: center;
+  }
+}
+
+.estadia-nota {
+  color: var(--texto-secundario);
+  font-size: 0.76rem;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------
+   Ajustes → estilo del menú lateral (solo se ofrece en la compu)
+   --------------------------------------------------------------- */
+.ajuste-menu {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ajuste-menu {
+    display: block;
+    padding: 12px 14px 14px;
+    background: var(--fondo-sutil);
+    border: 1px solid var(--borde-suave);
+    border-radius: 14px;
+  }
+}
+
+.ajuste-menu-titulo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ajuste-menu-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ajuste-menu-opcion {
+  margin: 0;
+  padding: 8px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--fondo-card);
+  color: var(--texto-secundario);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: 12px;
+  box-shadow: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ajuste-menu-opcion:hover {
+  border-color: var(--borde-fuerte);
+}
+
+.ajuste-menu-opcion.activa {
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+/* Miniatura de cada estilo: una pantallita con el menú a la izquierda. */
+.menu-muestra {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  border-radius: 7px;
+  background: var(--fondo-pagina);
+  border: 1px solid var(--borde-suave);
+  overflow: hidden;
+}
+
+.menu-muestra i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+}
+
+.menu-muestra-oscuro i { background: linear-gradient(180deg, #0d1c2e, #08121e); }
+.menu-muestra-claro i { background: var(--fondo-card); border-right: 1px solid var(--borde-fuerte); }
+.menu-muestra-compacto i { width: 14%; background: linear-gradient(180deg, #0d1c2e, #08121e); }
+
+/* ---------------------------------------------------------------
+   Variantes del menú lateral
+   --------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  /* --- Claro: toma el color de las tarjetas (blanco, o gris oscuro
+     si la app está en tema oscuro). --- */
+  [data-menu="claro"] .barra-nav,
+  [data-menu="claro"] .en-detalle .barra-nav {
+    background: var(--fondo-card);
+    border-right: 1px solid var(--borde-suave);
+    color: var(--negro);
+    box-shadow: 1px 0 0 rgba(16, 24, 40, 0.02);
+  }
+
+  [data-menu="claro"] .barra-nav::before {
+    background-image: url('assets/logo-completo.png');
+  }
+
+  [data-menu="claro"] .nav-item:not(.nav-item-nuevo) {
+    color: var(--texto-secundario);
+  }
+
+  [data-menu="claro"] .nav-item:not(.nav-item-nuevo):hover:not(.activo) {
+    background: var(--fondo-hover);
+    color: var(--negro);
+  }
+
+  [data-menu="claro"] .nav-item.activo:not(.nav-item-nuevo),
+  [data-menu="claro"] .nav-item.activo:not(.nav-item-nuevo) .nav-icono,
+  [data-menu="claro"] .nav-item.activo:not(.nav-item-nuevo) .nav-texto {
+    background: var(--fondo-celeste);
+    color: var(--azul);
+  }
+
+  [data-menu="claro"] .nav-item.activo:not(.nav-item-nuevo) .nav-icono,
+  [data-menu="claro"] .nav-item.activo:not(.nav-item-nuevo) .nav-texto {
+    background: none;
+  }
+
+  [data-menu="claro"] .nav-item:not(.nav-item-nuevo)::before {
+    background: var(--azul);
+  }
+
+  [data-menu="claro"] .nav-usuario {
+    border-top-color: var(--borde-suave);
+  }
+
+  [data-menu="claro"] .nav-usuario-nombre {
+    color: var(--negro);
+  }
+
+  [data-menu="claro"] .nav-usuario-rol {
+    color: var(--texto-secundario);
+  }
+
+  [data-menu="claro"] .ficha-hero-acciones .btn-hero-tema {
+    background: var(--fondo-sutil);
+    border-color: var(--borde-suave);
+    color: var(--texto-secundario);
+  }
+
+  [data-menu="claro"] .ficha-hero-acciones .btn-hero-tema:hover {
+    background: var(--fondo-hover);
+    color: var(--negro);
+  }
+
+  /* --- Compacto: una columna angosta, solo íconos. --- */
+  [data-menu="compacto"] .barra-nav,
+  [data-menu="compacto"] .en-detalle .barra-nav {
+    width: 76px;
+    padding: 22px 12px 18px;
+    align-items: center;
+  }
+
+  [data-menu="compacto"] .barra-nav::before {
+    width: 40px;
+    height: 40px;
+    margin: 0 0 22px;
+    background: url('assets/logo-isotipo.png') center / contain no-repeat;
+  }
+
+  [data-menu="compacto"] .nav-texto,
+  [data-menu="compacto"] .nav-usuario-textos {
+    display: none;
+  }
+
+  [data-menu="compacto"] .nav-item {
+    width: 52px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  [data-menu="compacto"] .nav-item:not(.nav-item-nuevo) {
+    padding: 0;
+  }
+
+  [data-menu="compacto"] .nav-item-nuevo {
+    width: 48px;
+    min-height: 48px;
+    border-radius: 14px;
+  }
+
+  [data-menu="compacto"] .nav-item:not(.nav-item-nuevo)::before {
+    left: -12px;
+  }
+
+  [data-menu="compacto"] .nav-item .nav-contador {
+    top: 6px;
+    right: 2px;
+    transform: none;
+  }
+
+  [data-menu="compacto"] .nav-usuario {
+    justify-content: center;
+    padding: 14px 0 2px;
+    width: 100%;
+  }
+
+  /* Campana y ajustes: abajo, encima de la inicial del usuario. */
+  [data-menu="compacto"] .ficha-hero-acciones {
+    left: 20px;
+    top: auto;
+    bottom: 84px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  [data-menu="compacto"] body:not(.login-activo) .contenedor {
+    margin-left: 76px;
+  }
+}
+
+/* Logo en color para el menú claro, salvo que la app esté en oscuro. */
+@media (min-width: 1024px) {
+  :root[data-tema="oscuro"][data-menu="claro"] .barra-nav::before {
+    background-image: url('assets/logo-completo-blanco.png');
+  }
+}
+
+@media (min-width: 1024px) and (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"])[data-menu="claro"] .barra-nav::before {
+    background-image: url('assets/logo-completo-blanco.png');
+  }
+}
+
+
+/* ---------------------------------------------------------------
+   Formularios y datos en LISTA AGRUPADA
+   Un solo sistema en toda la app:
+   · negro = etiqueta (qué es)
+   · gris  = dato para escribir (placeholder) · negro al escribir
+   · azul  = se toca (fechas, opciones, acciones)
+   Los datos van agrupados por tema: Dueño, Vehículo, Contrato…
+   --------------------------------------------------------------- */
+:root {
+  --azul-texto: var(--azul);
+  --grupo-fondo: var(--fondo-sutil);
+  --grupo-linea: var(--borde-suave);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --azul-texto: var(--azul-modo-oscuro);
+  }
+}
+
+:root[data-tema="oscuro"] {
+  --azul-texto: var(--azul-modo-oscuro);
+}
+
+.form-ayuda {
+  margin: -4px 0 4px;
+  color: var(--texto-secundario);
+  font-size: 0.88rem;
+}
+
+.grupo-titulo {
+  margin: 20px 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.grupo-nota {
+  margin: 8px 4px 0;
+  font-size: 0.8rem;
+  color: var(--texto-secundario);
+}
+
+.grupo {
+  background: var(--grupo-fondo);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.grupo > [hidden] {
+  display: none !important;
+}
+
+/* Una fila: etiqueta a la izquierda, dato a la derecha. */
+.fila,
+label.fila,
+button.fila {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--negro);
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: text;
+}
+
+/* Línea entre filas, que arranca después del margen (estilo iOS). */
+.grupo > .fila + .fila::before,
+.grupo > * + .fila::before,
+.grupo > .fila + .foto-admin::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 1px;
+  background: var(--grupo-linea);
+}
+
+.fila-etiqueta {
+  flex-shrink: 0;
+  font-weight: 500;
+  color: var(--negro);
+}
+
+/* Lo que se escribe: sin caja, alineado a la derecha. */
+.grupo .fila input[type="text"],
+.grupo .fila input[type="tel"],
+.grupo .fila input[type="number"],
+.grupo .fila input[type="password"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 14px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--negro);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.grupo .fila input::placeholder,
+.grupo .fila textarea::placeholder {
+  color: var(--texto-terciario);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.grupo .fila input:focus,
+.grupo .fila textarea:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* La fila que se está completando se marca apenas. */
+.fila:focus-within {
+  background: var(--fondo-hover);
+}
+
+.fila-nota {
+  align-items: stretch;
+  padding: 0;
+}
+
+.grupo .fila-nota textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--negro);
+  font-size: 0.98rem;
+  resize: vertical;
+}
+
+/* Lo que se toca es azul: fechas y listas de opciones. */
+.fila-toca {
+  cursor: pointer;
+}
+
+.grupo .fila input[type="date"] {
+  width: auto;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--fondo-celeste);
+  color: var(--azul-texto);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.grupo .fila input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .grupo .fila input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+:root[data-tema="oscuro"] .grupo .fila input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.grupo .fila select {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 14px 20px 14px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230777b9' stroke-width='2.4'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") right center / 14px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+  color: var(--azul-texto);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: right;
+  text-align-last: right;
+  cursor: pointer;
+}
+
+.grupo .fila select:focus {
+  box-shadow: none;
+}
+
+/* Tipo / Modo: botones en la misma fila. */
+.fila-segmento {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+button.fila-segmento-opcion {
+  width: auto;
+  margin: 0;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--azul-texto);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+button.fila-segmento-opcion:hover {
+  background: var(--fondo-celeste);
+}
+
+button.fila-segmento-opcion.activa {
+  background: var(--azul);
+  color: #fff;
+}
+
+/* Acciones dentro de un grupo: texto azul con ícono. */
+button.fila-accion {
+  color: var(--azul-texto);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.fila-accion:hover:not(:disabled) {
+  background: var(--fondo-hover);
+}
+
+button.fila-accion:active:not(:disabled) {
+  transform: none;
+  background: var(--fondo-hover);
+}
+
+.fila-accion .icono-btn {
+  width: 20px;
+  height: 20px;
+}
+
+.fila-ok {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.fila-ok .icono-btn {
+  width: 18px;
+  height: 18px;
+}
+
+/* Interruptor: azul = activado. */
+button.fila-switch {
+  cursor: pointer;
+}
+
+.interruptor {
+  position: relative;
+  margin-left: auto;
+  width: 50px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 30px;
+  background: var(--borde-fuerte);
+  transition: background-color 0.2s ease;
+}
+
+.interruptor::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+
+[aria-checked="true"] > .interruptor {
+  background: var(--azul);
+}
+
+[aria-checked="true"] > .interruptor::after {
+  transform: translateX(20px);
+}
+
+/* Foto dentro de Editar datos. */
+.form-lista .foto-admin {
+  position: relative;
+  margin: 0;
+  padding: 12px 14px 0;
+}
+
+.form-lista .foto-admin-vista {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0;
+}
+
+.form-lista .foto-admin .fila-accion {
+  margin: 4px -14px 0;
+  width: calc(100% + 28px);
+}
+
+.form-lista .error:empty {
+  display: none;
+}
+
+/* Compu: los grupos de a dos columnas. */
+@media (min-width: 1024px) {
+  .en-alta .form-desplegable {
+    max-width: 920px;
+  }
+
+  #form-nuevo:not([hidden]),
+  #form-nuevo-temporal:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    align-items: start;
+  }
+
+  #form-nuevo > :not(.bloque),
+  #form-nuevo-temporal > :not(.bloque) {
+    grid-column: 1 / -1;
+  }
+
+  /* Alta: los grupos cortos y largos se alternan para que no queden
+     huecos (Dueño + Contrato a la izquierda, Vehículo + Guardería a la
+     derecha, Observaciones abajo a la izquierda). */
+  #form-nuevo > .bloque:nth-of-type(1) { grid-column: 1; grid-row: 3; }
+  #form-nuevo > .bloque:nth-of-type(2) { grid-column: 2; grid-row: 3 / span 2; }
+  #form-nuevo > .bloque:nth-of-type(3) { grid-column: 1; grid-row: 4 / span 2; }
+  #form-nuevo > .bloque:nth-of-type(4) { grid-column: 2; grid-row: 5 / span 2; }
+  #form-nuevo > .bloque:nth-of-type(5) { grid-column: 1; grid-row: 6; }
+  #form-nuevo > .error { grid-row: 7; }
+  #form-nuevo > .barra-acciones { grid-row: 8; }
+}
+
+
+/* --- Ficha: los datos en los mismos grupos que los formularios --- */
+.ficha-cabecera {
+  margin: 4px 2px 4px;
+}
+
+.ficha-cabecera-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ficha-codigo {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.ficha-resumen {
+  margin: 4px 0 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.ficha-resumen:empty {
+  display: none;
+}
+
+.fila-dato {
+  cursor: default;
+}
+
+.fila-dato .fila-etiqueta {
+  font-weight: 500;
+}
+
+.fila-valor {
+  margin-left: auto;
+  min-width: 0;
+  padding: 12px 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--negro);
+  overflow-wrap: anywhere;
+}
+
+.fila .badge {
+  margin-left: auto;
+}
+
+a.fila-link[href] {
+  color: var(--azul-texto);
+  text-decoration: none;
+}
+
+a.fila-link[href]::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4 20l1.4-3.9A8 8 0 1 1 8 18.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4 20l1.4-3.9A8 8 0 1 1 8 18.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+a.fila.fila-accion {
+  color: var(--azul-texto);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.fila.fila-accion:hover {
+  background: var(--fondo-hover);
+}
+
+.fila-titulo-lista {
+  min-height: 44px;
+}
+
+.fila-texto {
+  margin: 0;
+  padding: 14px;
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Listas (autorizados, pagos, servicios) dentro de un grupo. */
+.grupo-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grupo-lista li {
+  position: relative;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  text-align: left;
+  font-weight: 600;
+}
+
+.grupo-lista li::before,
+.grupo > * + .grupo-lista > li:first-child::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 1px;
+  background: var(--grupo-linea);
+}
+
+.grupo > .grupo-lista:first-child > li:first-child::before {
+  display: none;
+}
+
+.grupo-lista:empty::after {
+  content: attr(data-vacio);
+  position: relative;
+  display: block;
+  padding: 14px;
+  color: var(--texto-terciario);
+  font-weight: 400;
+  text-align: left;
+}
+
+.grupo > * + .grupo-lista:empty::after {
+  border-top: 1px solid var(--grupo-linea);
+  margin-left: 14px;
+  padding-left: 0;
+}
+
+.grupo-lista li .autorizado-dni {
+  display: inline;
+  margin-left: auto;
+  color: var(--texto-secundario);
+  font-weight: 400;
+  font-size: 0.88rem;
+}
+
+.grupo-lista.lista-pagos li > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: 1;
+}
+
+.grupo-lista.lista-pagos .pago-fecha {
+  display: inline;
+  color: var(--texto-secundario);
+  font-weight: 500;
+}
+
+.grupo-lista.lista-pagos .pago-monto {
+  margin-left: auto;
+}
+
+.grupo-lista.lista-pagos a {
+  color: var(--azul-texto);
+  font-size: 0.85rem;
+}
+
+.grupo-lista.lista-servicios li {
+  align-items: baseline;
+}
+
+.grupo-lista .servicio-fecha {
+  flex-shrink: 0;
+  color: var(--texto-secundario);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.grupo-lista .servicio-descripcion {
+  font-weight: 600;
+}
+
+/* Barra Editar / Informe pegada sobre la barra de abajo: el fondo baja
+   hasta el borde de la pantalla y tapa el hueco entre las dos. */
+.barra-acciones.pegada::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: calc(100% - 16px);
+  height: 140px;
+  z-index: -1;
+  background: var(--fondo-card);
+}
+
+@media (min-width: 1024px) {
+  .barra-acciones.pegada::after {
+    display: none;
+  }
+}
+
+.sub-filas > .fila::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 1px;
+  background: var(--grupo-linea);
+}
+
+.grupo > [hidden]:first-child + .fila::before {
+  display: none;
+}
+
+.valor-rojo {
+  color: var(--rojo);
+}
+
+/* Listas: el ícono de la marca/tipo es un PNG sin fondo, así que va más
+   grande y sin el cuadrito gris detrás. */
+.reciente-foto-marca,
+.reciente-foto-vacia {
+  width: 68px;
+  height: 50px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+}
+
+.reciente-foto-vacia svg {
+  width: 30px;
+  height: 30px;
+}
+
+.skeleton-foto {
+  width: 68px;
+  height: 50px;
+}
+
+/* Compu: los 4 recientes en una columna (en 2 columnas se cortaba la
+   marca y el modelo); en pantallas muy anchas, de a dos. */
+@media (min-width: 1024px) {
+  #vista-ficha:not(:has(#detalle-vehiculo:not([hidden]))):not(:has(#detalle-temporal:not([hidden]))) .recientes-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1700px) {
+  #vista-ficha:not(:has(#detalle-vehiculo:not([hidden]))):not(:has(#detalle-temporal:not([hidden]))) .recientes-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------
+   Ficha sin foto: ícono grande de la marca, cortado por el borde y
+   pasando por detrás de los grupos, con un brillo azul que lo ancla.
+   --------------------------------------------------------------- */
+.ficha > .error:empty {
+  display: none;
+}
+
+.ficha-cabecera {
+  position: relative;
+  z-index: 1;
+}
+
+.ficha > .bloque {
+  position: relative;
+  z-index: 1;
+}
+
+.ficha-icono {
+  position: absolute;
+  top: -22px;
+  right: -84px;
+  width: 280px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ficha-icono:empty,
+.ficha-icono:has(.reciente-foto-vacia) {
+  display: none;
+}
+
+.ficha-cabecera:has(.ficha-icono img) {
+  min-height: 112px;
+}
+
+.ficha-icono::before {
+  content: '';
+  position: absolute;
+  inset: -12% -8% -4%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 150, 224, 0.26), transparent);
+}
+
+.ficha-icono img.reciente-foto-marca {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35));
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema="oscuro"]) .ficha-icono::before {
+    background: radial-gradient(closest-side, rgba(21, 150, 224, 0.16), transparent);
+  }
+
+  :root:not([data-tema="oscuro"]) .ficha-icono img.reciente-foto-marca {
+    filter: drop-shadow(0 14px 16px rgba(16, 24, 40, 0.22));
+  }
+}
+
+:root[data-tema="claro"] .ficha-icono::before {
+  background: radial-gradient(closest-side, rgba(21, 150, 224, 0.16), transparent);
+}
+
+:root[data-tema="claro"] .ficha-icono img.reciente-foto-marca {
+  filter: drop-shadow(0 14px 16px rgba(16, 24, 40, 0.22));
+}
+
+/* "Sacar foto · Galería" como links azules debajo del modelo. */
+.agregar-foto {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.agregar-foto[hidden] {
+  display: none;
+}
+
+button.link-foto {
+  width: auto;
+  margin: 0;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  box-shadow: none;
+  color: var(--azul-texto);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+button.link-foto:active:not(:disabled) {
+  background: none;
+  transform: none;
+  opacity: 0.7;
+}
+
+.link-foto .icono-btn {
+  width: 18px;
+  height: 18px;
+}
+
+/* La ficha del temporal: el volver queda arriba, el ícono igual que en
+   la ficha normal. */
+.ficha-top + .ficha-cabecera {
+  margin-top: 12px;
+}
+
+/* El texto de la cabecera no se mete debajo del vehículo. */
+.ficha-cabecera:has(.ficha-icono img) .ficha-resumen,
+.ficha-cabecera:has(.ficha-icono img) .agregar-foto {
+  max-width: 56%;
+}
+
+.ficha-cabecera:has(.ficha-icono img) .agregar-foto {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 6px;
+}
+
+#ficha-temporal .ficha-cabecera {
+  min-height: 84px;
+}
+
+/* "Volver" siempre por encima del vehículo. */
+.ficha > .volver,
+.ficha > .ficha-top {
+  position: relative;
+  z-index: 2;
+}
+
+/* Compu: el vehículo más grande, llega hasta el borde de arriba de la
+   tarjeta (la ficha va en el panel de la derecha, que lo recorta). */
+@media (min-width: 1024px) {
+  .ficha-icono {
+    width: 420px;
+    top: -78px;
+    right: -120px;
+  }
+
+  .ficha-cabecera:has(.ficha-icono img) {
+    min-height: 150px;
+  }
+
+  #ficha-temporal .ficha-cabecera {
+    min-height: 150px;
+  }
+
+  .ficha-cabecera:has(.ficha-icono img) .ficha-resumen,
+  .ficha-cabecera:has(.ficha-icono img) .agregar-foto {
+    max-width: 50%;
+  }
+}
+
+/* Compu: el panel de la derecha nunca se corre de costado. El vehículo
+   grande sobresale a la derecha y, al abrir un reciente, el navegador
+   corría el panel para "mostrarlo entero" y cortaba el código. */
+@media (min-width: 1024px) {
+  #detalle-vehiculo,
+  #detalle-temporal {
+    overflow-x: hidden;
+  }
+}
+
+/* Autocompletar del celular (Chrome): no pintar el fondo de blanco ni
+   cambiar el color del texto al elegir una sugerencia. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--negro);
+  caret-color: var(--negro);
+  transition: background-color 100000s ease 0s, color 100000s ease 0s;
+}
+
+.grupo .fila input:-webkit-autofill,
+.grupo .fila input:-webkit-autofill:hover,
+.grupo .fila input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--grupo-fondo) inset;
+  box-shadow: 0 0 0 1000px var(--grupo-fondo) inset;
+}
+
+.grupo .fila:focus-within input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--fondo-hover) inset;
+  box-shadow: 0 0 0 1000px var(--fondo-hover) inset;
+}
+
+/* Fecha sin elegir: "Elegir" en azul sobre la pastilla. */
+.fila-toca:has(input[type="date"]) {
+  position: relative;
+}
+
+.fecha-vacia {
+  display: none;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--fondo-celeste);
+  color: var(--azul-texto);
+  font-size: 0.95rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+input[type="date"].sin-fecha + .fecha-vacia {
+  display: block;
+}
+
+.grupo .fila input[type="date"].sin-fecha {
+  min-width: 96px;
+  color: transparent;
+}
+
+.grupo .fila input[type="date"].sin-fecha {
+  background: transparent;
+}
+
+.grupo .fila input[type="date"].sin-fecha::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------
+   Eliminar vehículo (dar de baja)
+   --------------------------------------------------------------- */
+button.fila-peligro,
+button.fila-peligro .icono-btn {
+  color: var(--rojo);
+}
+
+.confirmar-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(3, 10, 18, 0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.confirmar-fondo[hidden] {
+  display: none;
+}
+
+.confirmar-fondo.visible {
+  opacity: 1;
+}
+
+.confirmar-panel {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--fondo-card);
+  border: 1px solid var(--borde-suave);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transform: translateY(24px);
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.confirmar-fondo.visible .confirmar-panel {
+  transform: none;
+}
+
+@media (min-width: 640px) {
+  .confirmar-fondo {
+    align-items: center;
+  }
+}
+
+.confirmar-icono {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--badge-rojo-bg);
+  color: var(--rojo);
+}
+
+.confirmar-icono svg {
+  width: 28px;
+  height: 28px;
+}
+
+.confirmar-titulo {
+  margin: 14px 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.confirmar-texto {
+  margin: 0 0 18px;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+/* Botón que se va llenando mientras lo mantenés apretado. */
+.btn-mantener {
+  --progreso: 0;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  min-height: 54px;
+  background: var(--badge-rojo-bg);
+  color: var(--rojo);
+  border: 1.5px solid var(--rojo);
+  border-radius: 14px;
+  box-shadow: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.btn-mantener:active:not(:disabled) {
+  background: var(--badge-rojo-bg);
+  transform: none;
+}
+
+.btn-mantener-relleno {
+  position: absolute;
+  inset: 0;
+  background: #d92d20;
+  transform-origin: left center;
+  transform: scaleX(var(--progreso));
+}
+
+.btn-mantener.volviendo .btn-mantener-relleno {
+  transition: transform 0.25s ease;
+}
+
+.btn-mantener-texto {
+  position: relative;
+  font-weight: 700;
+  /* El texto pasa a blanco a medida que se llena. */
+  color: var(--rojo);
+}
+
+/* Copia blanca del texto, que se descubre junto con el relleno. */
+.btn-mantener::after {
+  content: attr(data-texto);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  clip-path: inset(0 calc(100% - var(--progreso) * 100%) 0 0);
+}
+
+.btn-mantener.volviendo::after {
+  transition: clip-path 0.25s ease;
+}
+
+.btn-mantener:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+.confirmar-panel .btn-cancelar {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+.confirmar-panel .error:empty {
+  display: none;
+}
+
+/* Tipo / Modo siempre en una sola línea, aunque la tarjeta sea angosta. */
+.fila-segmento {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+button.fila-segmento-opcion {
+  padding: 6px 9px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------
+   Hojas con fondo oscuro (Avisos, Ajustes, Personal, Eliminar):
+   mientras están abiertas la página de atrás no se mueve. Si la hoja
+   es más alta que la pantalla, se desplaza ella sola.
+   --------------------------------------------------------------- */
+html.hoja-modal,
+html.hoja-modal body {
+  overflow: hidden;
+}
+
+.hoja-fondo,
+.confirmar-fondo {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.hoja:not(#hoja-nuevo) {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 1024px) {
+  .hoja:not(#hoja-nuevo) {
+    max-height: calc(100dvh - 48px);
+  }
+}
+
+/* ---------------------------------------------------------------
+   Menú de Nuevo: sale del + hacia arriba como un "súper botón",
+   sin oscurecer ni bloquear la app ni la barra de abajo.
+   --------------------------------------------------------------- */
+#hoja-nuevo {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: calc(116px + env(safe-area-inset-bottom));
+  z-index: 49;
+  width: min(380px, calc(100% - 32px));
+  max-width: none;
+  max-height: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  border: none;
+  border-radius: 26px;
+  box-shadow: 0 16px 36px rgba(var(--azul-rgb), 0.38), 0 4px 10px rgba(0, 0, 0, 0.18);
+  transform: translateX(-50%);
+  transform-origin: 50% 50%;
+  animation: nuevo-sale 0.46s cubic-bezier(0.3, 1.2, 0.45, 1) both;
+  overflow: visible;
+}
+
+#hoja-nuevo.cerrando {
+  animation: nuevo-vuelve 0.22s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+/* Mientras es "burbuja", la colita y las opciones no se ven. */
+#hoja-nuevo::after {
+  animation: nuevo-cola 0.46s ease both;
+}
+
+#hoja-nuevo.cerrando::after,
+#hoja-nuevo.cerrando .hoja-opcion {
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+
+@keyframes nuevo-cola {
+  0%, 50% {
+    opacity: 0;
+  }
+}
+
+/* Colita que une el súper botón con el + de la barra. */
+#hoja-nuevo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  transform: rotate(45deg);
+}
+
+#hoja-nuevo .hoja-manija {
+  display: none;
+}
+
+#hoja-nuevo .hoja-titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#hoja-nuevo .hoja-opcion {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  min-height: 112px;
+  padding: 14px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 19px;
+  color: #fff;
+  box-shadow: none;
+  text-align: left;
+  animation: nuevo-opcion 0.34s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+#hoja-nuevo .hoja-opcion + .hoja-opcion {
+  animation-delay: 0.26s;
+}
+
+#hoja-nuevo .hoja-opcion:hover,
+#hoja-nuevo .hoja-opcion:active {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+#hoja-nuevo .tarjeta-opcion-icono {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+#hoja-nuevo .tarjeta-opcion-titulo {
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+#hoja-nuevo .tarjeta-opcion-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* Arranca exactamente encima de la burbuja de la barra (posición y
+   tamaño los calcula app.js) y se infla hacia arriba. */
+@keyframes nuevo-sale {
+  0% {
+    border-radius: 50%;
+    transform: translateX(-50%) translate(var(--nuevo-dx, 0px), var(--nuevo-dy, 90px)) scale(var(--nuevo-sx, 0.14), var(--nuevo-sy, 0.4));
+  }
+  35% {
+    border-radius: 48px;
+  }
+  100% {
+    border-radius: 26px;
+    transform: translateX(-50%) translate(0, 0) scale(1);
+  }
+}
+
+@keyframes nuevo-vuelve {
+  to {
+    border-radius: 50%;
+    transform: translateX(-50%) translate(var(--nuevo-dx, 0px), var(--nuevo-dy, 90px)) scale(var(--nuevo-sx, 0.14), var(--nuevo-sy, 0.4));
+  }
+}
+
+@keyframes nuevo-opcion {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+}
+
+/* El + de la barra pasa a ser una × mientras el menú está abierto. */
+.nav-item-nuevo .nav-icono svg {
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+
+.nav-item-nuevo.nuevo-abierto .nav-icono svg {
+  transform: rotate(45deg);
+}
+
+/* Compu: sale del botón Nuevo del menú lateral, hacia abajo. */
+@media (min-width: 1024px) {
+  /* Sale hacia la derecha del botón Nuevo, sin tapar el menú. */
+  #hoja-nuevo {
+    left: 262px;
+    top: 92px;
+    bottom: auto;
+    width: 420px;
+    transform: none;
+    transform-origin: -40px 32px;
+    z-index: 60;
+    animation-name: nuevo-sale-compu;
+  }
+
+  #hoja-nuevo.cerrando {
+    animation-name: nuevo-vuelve-compu;
+  }
+
+  #hoja-nuevo::after {
+    left: -1px;
+    top: 24px;
+    bottom: auto;
+  }
+
+  [data-menu="compacto"] #hoja-nuevo {
+    left: 90px;
+    top: 74px;
+  }
+
+  @keyframes nuevo-sale-compu {
+    0% {
+      opacity: 0;
+      border-radius: 50%;
+      transform: translateX(-40px) scale(0.15, 0.2);
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes nuevo-vuelve-compu {
+    to {
+      opacity: 0;
+      border-radius: 50%;
+      transform: translateX(-40px) scale(0.15, 0.2);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hoja-nuevo,
+  #hoja-nuevo .hoja-opcion {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Login: opciones como interruptores, en un grupo integrado
+   --------------------------------------------------------------- */
+.login-opciones {
+  margin: 16px 0 18px;
+  background: var(--fondo-sutil);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.login-opciones .login-recordar {
+  position: relative;
+  margin: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  justify-content: space-between;
+  color: var(--negro);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.login-opciones .login-recordar + .login-recordar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 0;
+  height: 1px;
+  background: var(--borde-suave);
+}
+
+.login-opciones input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 28px;
+  background: var(--borde-fuerte);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.login-opciones input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+
+.login-opciones input[type="checkbox"]:checked {
+  background: var(--azul);
+}
+
+.login-opciones input[type="checkbox"]:checked::after {
+  transform: translateX(18px);
+}
+
+.login-opciones input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   Botón Ingresar: al tocarlo se achica a una pastilla azul y adentro
+   saltan tres puntos "de gelatina" (se estiran al subir y se aplastan
+   al caer) mientras carga.
+   --------------------------------------------------------------- */
+.btn-login {
+  position: relative;
+  isolation: isolate;
+  margin-left: auto;
+  margin-right: auto;
+  background: transparent;
+  transition: width 0.34s cubic-bezier(0.6, 0, 0.3, 1), border-radius 0.34s ease, box-shadow 0.2s ease;
+}
+
+/* El color va en una capa aparte (un degradé no se anima directo). */
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+}
+
+.btn-login:active:not(:disabled) {
+  background: transparent;
+}
+
+.btn-login:active:not(:disabled)::before {
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+}
+
+.btn-login .btn-texto,
+.btn-login .icono-flecha {
+  transition: opacity 0.12s ease;
+}
+
+.btn-login-puntos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-login-puntos i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transform-origin: 50% 100%;
+}
+
+.btn-login.btn-login-cargando {
+  width: 96px;
+  border-radius: 26px;
+  cursor: progress;
+}
+
+.btn-login.btn-login-cargando:disabled {
+  opacity: 1;
+}
+
+.btn-login.btn-login-cargando .btn-texto,
+.btn-login.btn-login-cargando .icono-flecha,
+.btn-login.btn-login-cargando > svg {
+  opacity: 0;
+}
+
+.btn-login.btn-login-cargando .btn-login-puntos {
+  opacity: 1;
+  transition: opacity 0.15s ease 0.26s;
+}
+
+.btn-login.btn-login-cargando .btn-login-puntos i {
+  animation: login-gelatina 1s cubic-bezier(0.45, 0, 0.55, 1) 0.3s infinite;
+}
+
+.btn-login.btn-login-cargando .btn-login-puntos i:nth-child(2) {
+  animation-delay: 0.42s;
+}
+
+.btn-login.btn-login-cargando .btn-login-puntos i:nth-child(3) {
+  animation-delay: 0.54s;
+}
+
+@keyframes login-gelatina {
+  0%, 70%, 100% { transform: translateY(0) scale(1.15, 0.8); }
+  15% { transform: translateY(-3px) scale(0.85, 1.2); }
+  35% { transform: translateY(-10px) scale(1, 1); }
+  55% { transform: translateY(0) scale(1.25, 0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-login.btn-login-cargando .btn-login-puntos i {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Confirmaciones con el diseño de la app (no azules = peligro)
+   --------------------------------------------------------------- */
+.confirmar-icono-azul {
+  background: var(--fondo-celeste);
+  color: var(--azul-texto);
+}
+
+.btn-confirmar {
+  margin: 0;
+  min-height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-confirmar.peligro {
+  background: #d92d20;
+}
+
+.btn-mantener:not(.peligro) {
+  background: var(--fondo-celeste);
+  color: var(--azul-texto);
+  border-color: var(--azul);
+}
+
+.btn-mantener:not(.peligro) .btn-mantener-relleno {
+  background: var(--azul);
+}
+
+.btn-mantener:not(.peligro) .btn-mantener-texto {
+  color: var(--azul-texto);
+}
+
+/* ---------------------------------------------------------------
+   Personal
+   --------------------------------------------------------------- */
+#hoja-personal .personal-ayuda {
+  margin-top: -4px;
+}
+
+.personal-lista {
+  gap: 0;
+  background: var(--grupo-fondo);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.personal-lista:empty {
+  display: none;
+}
+
+.personal-cargando {
+  margin: 0;
+  padding: 16px 14px;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+}
+
+.personal-item {
+  position: relative;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+
+.personal-item + .personal-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 64px;
+  right: 0;
+  height: 1px;
+  background: var(--grupo-linea);
+}
+
+button.personal-fila {
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--negro);
+  text-align: left;
+  font-weight: 500;
+}
+
+button.personal-fila:hover,
+button.personal-fila[aria-expanded="true"] {
+  background: var(--fondo-hover);
+}
+
+button.personal-fila:active:not(:disabled) {
+  transform: none;
+  background: var(--fondo-hover);
+}
+
+.personal-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  color: #fff;
+  font-weight: 700;
+}
+
+.personal-item.inactivo .personal-avatar {
+  background: var(--borde-fuerte);
+}
+
+.personal-item.inactivo .personal-textos strong {
+  color: var(--texto-secundario);
+}
+
+.personal-textos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.personal-textos strong {
+  font-size: 0.98rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.personal-textos small {
+  margin-top: 2px;
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.personal-etiquetas {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.personal-etiquetas .badge {
+  padding: 4px 8px;
+  font-size: 0.7rem;
+}
+
+.personal-etiquetas .badge::before {
+  display: none;
+}
+
+.personal-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--texto-terciario);
+  transition: transform 0.2s ease;
+}
+
+.personal-fila[aria-expanded="true"] .personal-chevron {
+  transform: rotate(90deg);
+}
+
+.personal-detalle {
+  padding: 2px 14px 14px 64px;
+  background: var(--fondo-hover);
+}
+
+.personal-detalle[hidden] {
+  display: none;
+}
+
+.personal-detalle .grupo {
+  background: var(--fondo-card);
+}
+
+.personal-detalle .fila-segmento-opcion:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.personal-detalle .fila-segmento-opcion.activa:disabled {
+  opacity: 0.7;
+}
+
+button.fila-accion:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 420px) {
+  .personal-detalle {
+    padding-left: 14px;
+  }
+}
+
+/* Formulario "Agregar empleado" en lista agrupada */
+.personal-form {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.personal-form .grupo-titulo {
+  margin-top: 8px;
+}
+
+.personal-form .btn-login {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Contraseña temporal recién creada: bien a la vista y con "Copiar". */
+.personal-temporal {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 14px;
+  background: var(--fondo-celeste);
+  border: 1.5px solid var(--azul);
+  border-radius: 14px;
+}
+
+.personal-temporal strong {
+  grid-column: 1 / -1;
+  color: var(--azul-texto);
+  font-size: 0.85rem;
+}
+
+.personal-temporal code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--negro);
+}
+
+.personal-temporal p {
+  grid-column: 1 / -1;
+}
+
+button.personal-copiar {
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+/* "Proteger contraseñas actuales": aviso, no botón principal. */
+button.personal-migrar {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  background: transparent;
+  color: var(--azul-texto);
+  border: 1.5px dashed var(--azul);
+  border-radius: 14px;
+  box-shadow: none;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------
+   Estado de la copia al Sheet
+   --------------------------------------------------------------- */
+
+
+
+
+
+
+
+
+
+
+
+/* ---------------------------------------------------------------
+   Cambiar contraseña (en la tarjeta del login)
+   --------------------------------------------------------------- */
+.login-card.cambiando-clave .login-ojo {
+  visibility: hidden;
+  height: 0;
+  margin: 0;
+}
+
+#form-cambio-clave .input-agrupado {
+  margin-bottom: 12px;
+}
+
+#form-cambio-clave .btn-login {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------
+   Al abrir la app ("Comprobando tu acceso…"): logo y los puntos
+   --------------------------------------------------------------- */
+.estado-acceso {
+  background: radial-gradient(120% 70% at 50% 0%, #16324a, #08121e 70%);
+  color: #fff;
+}
+
+.estado-acceso-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.estado-acceso-logo {
+  width: 190px;
+  max-width: 60vw;
+  margin-bottom: 28px;
+}
+
+.estado-acceso-spinner {
+  display: none;
+}
+
+.estado-acceso-puntos {
+  position: static;
+  width: 96px;
+  height: 52px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  box-shadow: 0 10px 30px rgba(var(--azul-rgb), 0.35);
+  opacity: 1;
+}
+
+.estado-acceso-puntos i {
+  animation: login-gelatina 1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.estado-acceso-puntos i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.estado-acceso-puntos i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.estado-acceso-card p {
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Las hojas son columnas flexibles con alto máximo: sin esto, el
+   navegador "aplastaba" las listas largas en vez de dejar scrollear. */
+.hoja:not(#hoja-nuevo) > * {
+  flex-shrink: 0;
+}
+
+.btn-confirmar .btn-mantener-texto {
+  color: #fff;
+}
+
+.login-card.cambiando-clave .login-titulo {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+  #hoja-personal {
+    max-width: 540px;
+  }
+}
+
+.personal-detalle .fila-segmento {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+#personal-error:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------
+   Cargas: los tres puntos "de gelatina" en toda la app
+   --------------------------------------------------------------- */
+svg.cargando-puntos {
+  animation: none;
+}
+
+.pull-refresh-indicador.girando .icono-btn {
+  animation: none;
+  width: 30px;
+  height: 30px;
+}
+
+/* Botones principales: los puntos saltan adentro, sin moverse de lugar. */
+.btn-gelatina-puntos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-gelatina-puntos i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transform-origin: 50% 100%;
+}
+
+button.btn-gelatina,
+button.btn-exito {
+  position: relative;
+}
+
+button.btn-gelatina:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+button.btn-gelatina > :not(.btn-gelatina-puntos) {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+button.btn-gelatina .btn-gelatina-puntos {
+  opacity: 1;
+  transition: opacity 0.15s ease 0.08s;
+}
+
+button.btn-gelatina .btn-gelatina-puntos i {
+  animation: login-gelatina 1s cubic-bezier(0.45, 0, 0.55, 1) 0.1s infinite;
+}
+
+button.btn-gelatina .btn-gelatina-puntos i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+button.btn-gelatina .btn-gelatina-puntos i:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+/* Terminó bien: verde con un tilde un momento y vuelve a ser el botón. */
+button.btn-exito {
+  background: var(--verde) !important;
+  color: transparent !important;
+  transition: background-color 0.2s ease;
+}
+
+button.btn-exito > * {
+  opacity: 0;
+}
+
+button.btn-exito::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin: -9px 0 0 -11px;
+  border-left: 3.5px solid #fff;
+  border-bottom: 3.5px solid #fff;
+  border-radius: 2px;
+  transform: rotate(-45deg) scale(0);
+  animation: tilde-exito 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+
+@keyframes tilde-exito {
+  to {
+    transform: rotate(-45deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.btn-gelatina .btn-gelatina-puntos i {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Puntito rojo: el vehículo debe plata
+   --------------------------------------------------------------- */
+.miniatura {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.punto-deuda {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e5342a;
+  border: 2px solid var(--fondo-sutil);
+  box-shadow: 0 0 0 0 rgba(229, 52, 42, 0.5);
+  animation: punto-deuda 2.4s ease-out 0.6s 2;
+}
+
+@keyframes punto-deuda {
+  0% { box-shadow: 0 0 0 0 rgba(229, 52, 42, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(229, 52, 42, 0); }
+}
+
+/* ---------------------------------------------------------------
+   Avisos: botón de WhatsApp al lado de cada contrato
+   --------------------------------------------------------------- */
+.aviso-fila {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.aviso-fila .aviso-item {
+  flex: 1;
+  min-width: 0;
+}
+
+button.aviso-wa {
+  width: 52px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #e8f8ee;
+  color: #128c4b;
+  border: 1px solid rgba(18, 140, 75, 0.2);
+  box-shadow: none;
+}
+
+button.aviso-wa svg {
+  width: 24px;
+  height: 24px;
+}
+
+button.aviso-wa:active:not(:disabled) {
+  background: #d4f2df;
+  transform: scale(0.96);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) button.aviso-wa {
+    background: rgba(37, 211, 102, 0.12);
+    color: #4fe08a;
+    border-color: rgba(37, 211, 102, 0.25);
+  }
+}
+
+:root[data-tema="oscuro"] button.aviso-wa {
+  background: rgba(37, 211, 102, 0.12);
+  color: #4fe08a;
+  border-color: rgba(37, 211, 102, 0.25);
+}
+
+.ajuste-instalar,
+.ajuste-instalar svg {
+  color: var(--azul-texto);
+}
+
+/* --- Historial del vehículo --- */
+.historial-titulo { display: flex; justify-content: space-between; align-items: baseline; }
+.historial-titulo span { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--texto-terciario); }
+.historial-lista { list-style: none; margin: 0; padding: 6px 0; }
+.historial-lista:empty { padding: 0; }
+.historial-lista:empty::after {
+  content: attr(data-vacio); display: block; padding: 15px 16px;
+  color: var(--texto-terciario); font-size: 0.95rem;
+}
+.historial-item {
+  position: relative; display: grid; grid-template-columns: 52px 1fr;
+  padding: 9px 16px 9px 0;
+}
+.historial-item::before {
+  content: ""; position: absolute; left: 25px; top: 0; bottom: 0;
+  width: 2px; background: var(--borde);
+}
+.historial-item:first-child::before { top: 24px; }
+.historial-item:last-child::before { bottom: calc(100% - 24px); }
+.historial-item:only-child::before { display: none; }
+.historial-punto {
+  position: relative; z-index: 1; width: 32px; height: 32px; margin-left: 10px;
+  border-radius: 11px; display: grid; place-items: center;
+}
+.historial-punto svg { width: 17px; height: 17px; }
+.historial-ingreso .historial-punto { background: var(--badge-azul-bg); color: var(--badge-azul-color); }
+.historial-pago .historial-punto { background: var(--badge-verde-bg); color: var(--badge-verde-color); }
+.historial-servicio .historial-punto { background: var(--historial-naranja-bg, #fef4e6); color: var(--historial-naranja, #b54708); }
+.historial-contrato .historial-punto { background: var(--badge-gris-bg); color: var(--badge-gris-color); }
+.historial-retiro .historial-punto { background: var(--badge-rojo-bg); color: var(--badge-rojo-color); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --historial-naranja-bg: #3a2a14; --historial-naranja: #f5b25c; } }
+:root[data-tema="oscuro"] { --historial-naranja-bg: #3a2a14; --historial-naranja: #f5b25c; }
+.historial-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.historial-texto strong { font-size: 0.97rem; font-weight: 600; color: var(--negro); line-height: 1.25; overflow-wrap: anywhere; }
+.historial-texto span { font-size: 0.85rem; color: var(--texto-secundario); line-height: 1.35; }
+.historial-texto time { font-size: 0.78rem; color: var(--texto-terciario); }
+.historial-texto .historial-monto { display: inline; font-size: inherit; color: var(--verde); font-weight: 700; }
+.historial-ver { gap: 10px; }
+.historial-mas {
+  padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  background: var(--badge-azul-bg); color: var(--badge-azul-color);
+}
+.historial-ver .historial-flecha { margin-left: auto; width: 18px; height: 18px; }
+
+.hoja-historial { max-height: 86vh; min-height: 62vh; padding-top: 10px; }
+.historial-cabecera { display: flex; flex-direction: column; gap: 2px; }
+.historial-sub { margin: 0; color: var(--texto-secundario); font-size: 0.88rem; }
+.historial-filtros {
+  display: flex; gap: 6px; margin-top: 2px; padding-bottom: 6px; flex-shrink: 0;
+}
+.historial-filtros button {
+  flex: 1 1 auto; min-width: 0; width: auto; margin: 0; padding: 8px 6px; border-radius: 999px;
+  border: 1px solid var(--borde-suave); background: var(--fondo-sutil);
+  color: var(--texto-secundario); font-size: 0.82rem; font-weight: 600; box-shadow: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.historial-filtros button:active { transform: scale(0.94); }
+.historial-filtros button.activo { background: var(--azul); border-color: var(--azul); color: #fff; }
+.historial-completo { display: flex; flex-direction: column; flex-shrink: 0; }
+.historial-completo .historial-lista { background: var(--fondo-sutil); border-radius: 16px; }
+.historial-mes {
+  margin: 12px 4px 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--texto-terciario);
+}
+.historial-mes:first-child { margin-top: 2px; }
+.historial-vacio { margin: 18px 0; text-align: center; color: var(--texto-terciario); }
+.historial-completo .historial-item { animation: historial-entrar 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes historial-entrar { from { opacity: 0; transform: translateY(6px); } }
+
+/* Coincidencias del buscador único. */
+.resultado-info mark { background: rgba(56, 189, 248, .22); color: inherit; border-radius: 3px; }
+
+/* Eliminar un pago (solo admin y guardería, desde el Informe del vehículo) */
+.lista-pagos li .pago-eliminar {
+  width: 36px; height: 36px; min-width: 36px; margin: 0 0 0 8px; padding: 0; display: grid; place-items: center; flex-shrink: 0;
+  border-radius: 10px; border: 1px solid var(--borde-suave); background: transparent; color: var(--rojo); box-shadow: none;
+}
+.lista-pagos li .pago-eliminar svg { width: 18px; height: 18px; }
+.lista-pagos li .pago-eliminar:active { transform: scale(.92); }
+.lista-pagos li .pago-eliminar:disabled { opacity: .45; }

@@ -1,0 +1,51 @@
+{
+  "_aviso": "Generado por `npm run marca` a partir de marca.json. No editar a mano.",
+  "nombre": "Guardería Demo",
+  "nombreCorto": "Guardería",
+  "ciudad": "Pinamar",
+  "tipos": [
+    {
+      "codigo": "UTV",
+      "nombre": "UTV"
+    },
+    {
+      "codigo": "ATV",
+      "nombre": "Cuatriciclo"
+    },
+    {
+      "codigo": "MX",
+      "nombre": "Moto"
+    }
+  ],
+  "ventas": {
+    "activado": true,
+    "whatsapp": "5492267525104",
+    "vendedores": [
+      {
+        "nombre": "Lucas Demo",
+        "whatsapp": "5492267525104",
+        "foto": ""
+      },
+      {
+        "nombre": "Carla Demo",
+        "whatsapp": "5492267525104",
+        "foto": ""
+      },
+      {
+        "nombre": "Martín Demo",
+        "whatsapp": "5492267525104",
+        "foto": ""
+      },
+      {
+        "nombre": "Sofía Demo",
+        "whatsapp": "5492267525104",
+        "foto": ""
+      },
+      {
+        "nombre": "Diego Demo",
+        "whatsapp": "5492267525104",
+        "foto": ""
+      }
+    ]
+  }
+}

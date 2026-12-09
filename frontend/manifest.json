@@ -1,0 +1,32 @@
+{
+  "name": "Guardería",
+  "short_name": "Guardería",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1724",
+  "theme_color": "#0777b9",
+  "icons": [
+    {
+      "src": "assets/icono-blanco-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icono-blanco-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "scope": "./",
+  "lang": "es-AR",
+  "description": "Guardería de vehículos de Guardería Demo"
+}

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardería</title>
+  <link rel="icon" href="assets/logo-isotipo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icono-iphone-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0777b9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Guardería" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="marca.css" />
+  <link rel="stylesheet" href="ventas/ventas.css" />
+  <script src="ui/tema.js"></script>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-camara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+    </symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+    </symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+    </symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+    </symbol>
+    <symbol id="i-cobros" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+    </symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+    </symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+    </symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+    </symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 16.5V12l1.5-4.5A2.25 2.25 0 0 1 7.396 6h9.208a2.25 2.25 0 0 1 2.146 1.5L20.25 12v4.5m-16.5 0a1.5 1.5 0 0 0 1.5 1.5h.75a1.5 1.5 0 0 0 1.5-1.5m-3.75 0V15a1.5 1.5 0 0 1 1.5-1.5h13.5a1.5 1.5 0 0 1 1.5 1.5v1.5m0 0a1.5 1.5 0 0 1-1.5 1.5h-.75a1.5 1.5 0 0 1-1.5-1.5m-9 0h9" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 13.5h.008v.008H6.75V13.5Zm10.5 0h.008v.008h-.008V13.5Z" />
+    </symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+    </symbol>
+    <symbol id="i-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+    </symbol>
+    <symbol id="i-puntos" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <ellipse cx="5" cy="14" rx="2.3" ry="2.3">
+        <animate attributeName="cy" dur="1s" repeatCount="indefinite" values="14;13.4;8.5;14;14" keyTimes="0;0.15;0.35;0.55;1" />
+        <animate attributeName="rx" dur="1s" repeatCount="indefinite" values="2.6;2;2.3;2.9;2.6" keyTimes="0;0.15;0.35;0.55;1" />
+        <animate attributeName="ry" dur="1s" repeatCount="indefinite" values="1.9;2.8;2.3;1.6;1.9" keyTimes="0;0.15;0.35;0.55;1" />
+      </ellipse>
+      <ellipse cx="12" cy="14" rx="2.3" ry="2.3">
+        <animate attributeName="cy" dur="1s" begin="0.12s" repeatCount="indefinite" values="14;13.4;8.5;14;14" keyTimes="0;0.15;0.35;0.55;1" />
+        <animate attributeName="rx" dur="1s" begin="0.12s" repeatCount="indefinite" values="2.6;2;2.3;2.9;2.6" keyTimes="0;0.15;0.35;0.55;1" />
+        <animate attributeName="ry" dur="1s" begin="0.12s" repeatCount="indefinite" values="1.9;2.8;2.3;1.6;1.9" keyTimes="0;0.15;0.35;0.55;1" />
+      </ellipse>
+      <ellipse cx="19" cy="14" rx="2.3" ry="2.3">
+        <animate attributeName="cy" dur="1s" begin="0.24s" repeatCount="indefinite" values="14;13.4;8.5;14;14" keyTimes="0;0.15;0.35;0.55;1" />
+        <animate attributeName="rx" dur="1s" begin="0.24s" repeatCount="indefinite" values="2.6;2;2.3;2.9;2.6" keyTimes="0;0.15;0.35;0.55;1" />
+        <animate attributeName="ry" dur="1s" begin="0.24s" repeatCount="indefinite" values="1.9;2.8;2.3;1.6;1.9" keyTimes="0;0.15;0.35;0.55;1" />
+      </ellipse>
+    </symbol>
+    <symbol id="i-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3M12 8.25v7.5m0 0-3-3m3 3 3-3" />
+    </symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+    </symbol>
+    <symbol id="i-galeria" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M18 12.75h.008v.008H18v-.008ZM4.5 20.25h15a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25h-15A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25Z" />
+    </symbol>
+    <symbol id="i-informe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+    </symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+    </symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="i-flecha-izq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+    </symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-6.364-2.386 1.591-1.591M3 12h2.25m.386-6.364 1.591 1.591M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" />
+    </symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+    </symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+    </symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+    </symbol>
+    <symbol id="i-flecha-der" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+    </symbol>
+    <symbol id="i-basura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+    </symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+    </symbol>
+    <symbol id="i-ojo-tachado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.243 4.243L9.88 9.88" />
+    </symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
+    </symbol>
+    <symbol id="i-intercambio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+    </symbol>
+    <symbol id="i-compartir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15m0-3-3-3m0 0-3 3m3-3V15" />
+    </symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+    </symbol>
+    <symbol id="i-vendido" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </symbol>
+    <symbol id="i-una-columna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="4" y="3.75" width="16" height="10.5" rx="2.25" stroke-linejoin="round" />
+      <path stroke-linecap="round" d="M4.5 18h15M4.5 20.75h9" />
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3z" />
+    </symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+    </symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
+    </symbol>
+  </svg>
+
+  <div id="estado-acceso" class="estado-acceso" role="status" aria-live="polite">
+    <div class="estado-acceso-card">
+      <img src="assets/logo-completo-blanco.png" alt="" class="estado-acceso-logo" />
+      <span class="btn-login-puntos estado-acceso-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+      <svg class="estado-acceso-spinner" aria-hidden="true"><use href="#i-spinner" /></svg>
+      <p id="estado-acceso-texto">Comprobando tu acceso…</p>
+    </div>
+  </div>
+  <div class="contenedor">
+
+    <section id="vista-login">
+      <div class="login-hero">
+        <img src="assets/logo-completo-blanco.png" alt="" data-marca-alt class="login-hero-logo" />
+      </div>
+
+      <div class="login-card">
+        <p class="login-ojo">Guardería de Vehículos</p>
+        <h1 class="login-titulo">Bienvenido</h1>
+        <p class="subtitulo">Iniciá sesión para continuar</p>
+
+        <form id="form-login">
+          <div class="input-agrupado">
+            <svg class="icono-input" aria-hidden="true" focusable="false"><use href="#i-usuario" /></svg>
+            <div class="input-textos">
+              <label for="input-usuario">Usuario</label>
+              <input type="text" id="input-usuario" name="username" placeholder="Ingresá tu usuario" autocomplete="username" required />
+            </div>
+          </div>
+
+          <div class="input-agrupado">
+            <svg class="icono-input" aria-hidden="true" focusable="false"><use href="#i-candado" /></svg>
+            <div class="input-textos">
+              <label for="input-clave">Contraseña</label>
+              <input type="password" id="input-clave" name="password" placeholder="Ingresá tu contraseña" autocomplete="current-password" required />
+            </div>
+            <button type="button" class="btn-ojo" id="btn-mostrar-clave" aria-label="Mostrar contraseña">
+              <svg aria-hidden="true" focusable="false"><use href="#i-ojo" /></svg>
+            </button>
+          </div>
+
+          <div class="login-opciones">
+            <label class="login-recordar" for="recordar-usuario">
+              <span>Recordar usuario</span>
+              <input type="checkbox" id="recordar-usuario" role="switch" />
+            </label>
+            <label class="login-recordar login-mantener" for="mantener-sesion" title="Queda iniciada 30 días en este dispositivo">
+              <span>Mantener sesión iniciada</span>
+              <input type="checkbox" id="mantener-sesion" role="switch" />
+            </label>
+          </div>
+
+          <div class="login-area" id="login-area" data-solo-ventas hidden>
+            <span class="login-area-titulo">Entrar a</span>
+            <div class="login-area-selector" id="login-area-selector" role="radiogroup" aria-label="Apartado">
+              <span class="login-area-pastilla" aria-hidden="true"></span>
+              <button type="button" class="login-area-opcion activa" data-area="guarderia" role="radio" aria-checked="true"><svg aria-hidden="true" focusable="false"><use href="#i-casa" /></svg>Guardería</button>
+              <button type="button" class="login-area-opcion" data-area="ventas" role="radio" aria-checked="false"><svg aria-hidden="true" focusable="false"><use href="#i-etiqueta" /></svg>Ventas</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login">
+            <span class="btn-texto">Ingresar</span>
+            <svg class="icono-flecha" aria-hidden="true" focusable="false"><use href="#i-flecha-der" /></svg>
+            <span class="btn-login-puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <p class="error" id="error-login"></p>
+          <p class="login-ayuda">¿Olvidaste tu contraseña? Pedí al encargado que restablezca tu acceso.</p>
+        </form>
+        <form id="form-cambio-clave" hidden>
+          <p class="login-ayuda">Por seguridad, elegí una contraseña nueva antes de usar la app.</p>
+          <div class="input-agrupado"><svg class="icono-input" aria-hidden="true" focusable="false"><use href="#i-candado" /></svg><div class="input-textos">
+            <label for="clave-actual">Contraseña actual o temporal</label>
+            <input type="password" id="clave-actual" autocomplete="current-password" required />
+          </div><button type="button" class="btn-ojo btn-ojo-clave" aria-label="Mostrar contraseña"><svg aria-hidden="true" focusable="false"><use href="#i-ojo" /></svg></button></div>
+          <div class="input-agrupado"><svg class="icono-input" aria-hidden="true" focusable="false"><use href="#i-candado" /></svg><div class="input-textos">
+            <label for="clave-nueva">Contraseña nueva (mínimo 8 caracteres)</label>
+            <input type="password" id="clave-nueva" autocomplete="new-password" minlength="8" maxlength="128" required />
+          </div><button type="button" class="btn-ojo btn-ojo-clave" aria-label="Mostrar contraseña"><svg aria-hidden="true" focusable="false"><use href="#i-ojo" /></svg></button></div>
+          <div class="input-agrupado"><svg class="icono-input" aria-hidden="true" focusable="false"><use href="#i-candado" /></svg><div class="input-textos">
+            <label for="clave-confirmar">Repetí la contraseña nueva</label>
+            <input type="password" id="clave-confirmar" autocomplete="new-password" required />
+          </div><button type="button" class="btn-ojo btn-ojo-clave" aria-label="Mostrar contraseña"><svg aria-hidden="true" focusable="false"><use href="#i-ojo" /></svg></button></div>
+          <button type="submit" class="btn-login">Cambiar contraseña</button>
+          <button type="button" class="login-cancelar-cambio" id="btn-cancelar-cambio">Salir</button>
+          <p class="error" id="error-cambio-clave"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="vista-ficha" hidden>
+      <!-- ===== Apartado VENTAS (stock de vehículos en venta) =====
+           Lógica en ventas/ventas.js · estilos en ventas/ventas.css.
+           Se muestra en lugar de la guardería cuando <html> tiene la
+           clase "area-ventas". -->
+      <section id="app-ventas" class="app-ventas" hidden>
+        <header class="v-cab">
+          <div class="v-cab-fila">
+            <img src="assets/logo-completo-blanco.png" alt="" data-marca-alt class="v-cab-logo v-logo-oscuro" />
+            <img src="assets/logo-completo.png" alt="" data-marca-alt class="v-cab-logo v-logo-claro" />
+            <span class="v-cab-acciones">
+              <button type="button" class="btn-hero-tema v-btn-ajustes v-btn-consultas" id="v-btn-consultas" aria-label="Consultas de clientes">
+                <svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-campana" /></svg>
+                <span class="v-campana-contador" id="v-consultas-contador" hidden></span>
+              </button>
+              <button type="button" class="btn-hero-tema v-btn-ajustes" id="v-btn-ajustes" aria-label="Ajustes" aria-haspopup="dialog">
+                <svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-ajustes" /></svg>
+              </button>
+            </span>
+          </div>
+          <h1 class="v-titulo" id="v-titulo">Stock</h1>
+          <p class="v-subtitulo" id="v-subtitulo"></p>
+          <p class="v-demo" id="v-demo" hidden>Modo demostración: los datos son de ejemplo y no se guardan.</p>
+        </header>
+
+        <!-- Lista de stock (también se usa para Reservas y Vendidos) -->
+        <div class="v-vista" id="v-vista-lista">
+          <button type="button" class="v-btn-catalogo" id="v-btn-catalogo" aria-haspopup="dialog">
+            <svg aria-hidden="true" focusable="false"><use href="#i-link" /></svg>
+            <span>Compartir catálogo</span>
+          </button>
+          <button type="button" class="v-compartir-catalogo v-ml-precios" id="v-btn-ml-precios" hidden tabindex="-1">
+            <span class="v-cc-icono"><svg aria-hidden="true" focusable="false"><use href="#i-etiqueta" /></svg></span>
+            <span class="v-cc-textos"><strong>Actualizar desde MercadoLibre</strong><span id="v-ml-precios-estado">Precios y fotos de tus publicaciones</span></span>
+          </button>
+          <p class="v-ml-precios-resultado" id="v-ml-precios-resultado" aria-live="polite" hidden></p>
+          <div class="v-resumen" id="v-resumen"></div>
+          <form class="v-buscador" id="v-form-buscar" role="search">
+            <svg aria-hidden="true" focusable="false"><use href="#i-buscar" /></svg>
+            <input type="search" id="v-buscar" placeholder="Marca, modelo, código o chasis" autocomplete="off" maxlength="80" aria-label="Buscar en el stock" />
+            <button type="button" class="v-btn-vista" id="v-btn-vista" aria-label="Ver en grilla de a dos" aria-pressed="false">
+              <svg class="v-icono-grilla" aria-hidden="true" focusable="false"><use href="#i-grid" /></svg>
+              <svg class="v-icono-grande" aria-hidden="true" focusable="false"><use href="#i-una-columna" /></svg>
+            </button>
+          </form>
+          <div class="v-filtros" id="v-filtros" role="tablist" aria-label="Filtrar stock"></div>
+          <div class="v-lista" id="v-lista" aria-live="polite"></div>
+          <p class="error" id="v-error-lista"></p>
+        </div>
+
+        <!-- Números -->
+        <div class="v-vista" id="v-vista-numeros" hidden></div>
+
+        <!-- Consultas que dejan los clientes desde el catálogo público -->
+        <div class="v-vista" id="v-vista-consultas" hidden></div>
+
+        <!-- Ficha de un vehículo en venta -->
+        <div class="v-vista" id="v-vista-ficha" hidden></div>
+
+        <!-- Alta / edición -->
+        <form id="v-form" class="v-form form-lista" hidden novalidate>
+          <div class="v-form-cab">
+            <button type="button" class="v-form-volver" id="v-form-cancelar-arriba" aria-label="Volver">
+              <svg aria-hidden="true" focusable="false"><use href="#i-flecha-izq" /></svg>
+            </button>
+            <h2 class="v-form-titulo" id="v-form-titulo">Nuevo en stock</h2>
+          </div>
+
+          <section class="bloque" id="v-bloque-ml"><h3 class="grupo-titulo">Importar desde MercadoLibre</h3>
+            <div class="v-ml-fila"><div class="v-ml-caja" id="v-ml-caja"><input type="text" id="v-ml-link" placeholder="Pegá el link o el código de la publicación" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Links o códigos de publicaciones de MercadoLibre" /></div><button type="button" id="v-ml-importar"><span class="btn-texto">Importar</span></button></div>
+            <p class="grupo-nota" id="v-ml-nota" aria-live="polite">Con un link completa este formulario. Con un código completa este formulario. Pegá varios (cada uno queda en su burbuja) y los carga todos directo al stock.</p>
+          </section>
+
+          <section class="bloque"><h3 class="grupo-titulo">Fotos <span class="v-contador-fotos" id="v-contador-fotos"></span></h3>
+            <div class="v-fotos" id="v-fotos"></div>
+            <input type="file" id="v-foto-camara" accept="image/*" capture="environment" hidden />
+            <input type="file" id="v-foto-galeria" accept="image/*" multiple hidden />
+            <p class="grupo-nota">Hasta 10 fotos. La que tiene la estrella es la portada: tocá otra para cambiarla.</p>
+          </section>
+
+          <section class="bloque"><h3 class="grupo-titulo">¿De quién es?</h3><div class="grupo">
+            <div class="v-propiedad" id="v-propiedad" role="radiogroup" aria-label="Propiedad">
+              <button type="button" class="v-prop activa" data-prop="propio" role="radio" aria-checked="true"><strong>Propio</strong><span>Lo compramos o entró en parte de pago</span></button>
+              <button type="button" class="v-prop" data-prop="consignacion" role="radio" aria-checked="false"><strong>A consignación</strong><span>Un cliente lo deja para que lo vendamos</span></button>
+            </div>
+            <div class="v-desplegable abierto" id="v-desp-propio"><div>
+              <label class="fila fila-toca" for="v-origen"><span class="fila-etiqueta">Origen</span><select id="v-origen" data-segmento><option value="">Elegir</option><option value="compra">Compra</option><option value="parte_de_pago">Parte de pago</option></select></label>
+            </div></div>
+            <div class="v-desplegable" id="v-desp-consignacion"><div>
+              <label class="fila" for="v-dueno"><span class="fila-etiqueta">Dueño</span><input type="text" id="v-dueno" placeholder="Nombre y apellido" maxlength="100" autocomplete="off" /></label>
+              <label class="fila" for="v-dueno-telefono"><span class="fila-etiqueta">WhatsApp</span><input type="tel" id="v-dueno-telefono" placeholder="549 2254 12-3456" maxlength="30" /></label>
+              <label class="fila" for="v-precio-minimo"><span class="fila-etiqueta">Precio mínimo</span><input type="text" id="v-precio-minimo" placeholder="Lo menos que acepta" inputmode="numeric" maxlength="15" /></label>
+              <label class="fila fila-toca" for="v-comision-tipo"><span class="fila-etiqueta">Comisión</span><select id="v-comision-tipo" data-segmento><option value="">Elegir</option><option value="porcentaje">%</option><option value="monto">Monto fijo</option></select></label>
+              <label class="fila" for="v-comision-valor"><span class="fila-etiqueta">Valor comisión</span><input type="text" id="v-comision-valor" placeholder="Ej: 8" inputmode="decimal" maxlength="12" /></label>
+              <label class="fila fila-toca" for="v-acuerdo-hasta"><span class="fila-etiqueta">Acuerdo hasta</span><input type="date" id="v-acuerdo-hasta" /></label>
+            </div></div>
+          </div></section>
+
+          <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo">
+            <label class="fila fila-toca" for="v-condicion"><span class="fila-etiqueta">Condición</span><select id="v-condicion" data-segmento><option value="">Elegir</option><option value="usado">Usado</option><option value="nuevo">Nuevo</option></select></label>
+            <label class="fila fila-toca" for="v-tipo"><span class="fila-etiqueta">Tipo</span><select id="v-tipo" data-segmento data-marca="tipos"><option value="">Elegir</option></select></label>
+            <label class="fila" for="v-marca"><span class="fila-etiqueta">Marca</span><input type="text" id="v-marca" placeholder="Polaris" maxlength="40" autocomplete="off" list="v-marcas" required /></label>
+            <label class="fila" for="v-modelo"><span class="fila-etiqueta">Modelo</span><input type="text" id="v-modelo" placeholder="RZR Pro R" maxlength="60" autocomplete="off" required /></label>
+            <label class="fila" for="v-anio"><span class="fila-etiqueta">Año</span><input type="text" id="v-anio" placeholder="2024" inputmode="numeric" maxlength="4" /></label>
+            <label class="fila" for="v-color"><span class="fila-etiqueta">Color</span><input type="text" id="v-color" placeholder="Opcional" maxlength="30" /></label>
+            <div class="fila v-fila-uso"><label class="fila-etiqueta" for="v-uso">Uso</label><input type="text" id="v-uso" placeholder="0" inputmode="numeric" maxlength="7" /><select id="v-uso-unidad" data-segmento aria-label="Unidad de uso"><option value="">Elegir</option><option value="km">km</option><option value="hs">hs</option></select></div>
+            <label class="fila" for="v-chasis"><span class="fila-etiqueta">N° chasis</span><input type="text" id="v-chasis" placeholder="Opcional" maxlength="40" autocomplete="off" /></label>
+            <label class="fila" for="v-motor"><span class="fila-etiqueta">N° motor</span><input type="text" id="v-motor" placeholder="Opcional" maxlength="40" autocomplete="off" /></label>
+          </div>
+          <datalist id="v-marcas"><option value="Polaris"><option value="Can-Am"><option value="Honda"><option value="Yamaha"><option value="Kawasaki"><option value="Arctic Cat"><option value="Segway"><option value="CFMoto"><option value="KTM"><option value="Husqvarna"><option value="GasGas"><option value="Suzuki"></datalist>
+          </section>
+
+          <section class="bloque"><h3 class="grupo-titulo">Extras</h3>
+            <div class="v-extras" id="v-extras" role="group" aria-label="Extras incluidos"></div>
+            <div class="v-extra-nuevo"><input type="text" id="v-extra-texto" placeholder="Agregar otro extra" maxlength="40" /><button type="button" id="v-extra-agregar" aria-label="Agregar extra"><svg aria-hidden="true" focusable="false"><use href="#i-mas" /></svg></button></div>
+          </section>
+
+          <section class="bloque"><h3 class="grupo-titulo">Precio <span class="v-solo-admin" id="v-costo-aviso" hidden><svg aria-hidden="true" focusable="false"><use href="#i-candado" /></svg>Costo solo admin</span></h3><div class="grupo">
+            <label class="fila fila-toca" for="v-moneda"><span class="fila-etiqueta">Moneda</span><select id="v-moneda" data-segmento><option value="">Elegir</option><option value="USD">US$</option><option value="ARS">$</option></select></label>
+            <label class="fila" for="v-costo" id="v-fila-costo"><span class="fila-etiqueta">Costo</span><input type="text" id="v-costo" placeholder="0" inputmode="numeric" maxlength="15" /></label>
+            <label class="fila" for="v-precio"><span class="fila-etiqueta">Precio de venta</span><input type="text" id="v-precio" placeholder="0" inputmode="numeric" maxlength="15" required /></label>
+            <div class="v-margen" id="v-margen" hidden><span>Ganancia estimada</span><strong id="v-margen-valor"></strong></div>
+          </div></section>
+
+          <section class="bloque"><h3 class="grupo-titulo">Estado</h3><div class="grupo">
+            <label class="fila" for="v-papeles"><span class="fila-etiqueta">Papeles</span><input type="text" id="v-papeles" placeholder="Al día / falta 08 / …" maxlength="60" list="v-papeles-opciones" /></label>
+            <label class="fila" for="v-ubicacion"><span class="fila-etiqueta">Ubicación</span><input type="text" id="v-ubicacion" placeholder="Elegir o escribir" maxlength="40" list="v-ubicaciones" /></label>
+            <div class="fila fila-dato"><span class="fila-etiqueta">Fecha de ingreso</span><span class="fila-valor v-fecha-auto" id="v-fecha-ingreso">Hoy · se pone sola</span></div>
+          </div>
+          <datalist id="v-papeles-opciones"><option value="Al día"><option value="Falta formulario 08"><option value="Sin patentar"><option value="En trámite"></datalist>
+          <datalist id="v-ubicaciones" data-marca="ubicaciones-ventas"></datalist>
+          </section>
+
+          <section class="bloque" id="v-bloque-catalogo"><h3 class="grupo-titulo">Catálogo para clientes</h3><div class="grupo">
+            <button type="button" class="fila fila-switch" id="v-en-catalogo" role="switch" aria-checked="true"><span class="fila-etiqueta">Mostrar en el catálogo</span><span class="interruptor" aria-hidden="true"></span></button>
+            <label class="fila" for="v-tour"><span class="fila-etiqueta">Tour 360</span><input type="url" id="v-tour" placeholder="Pegá el link del tour (opcional)" maxlength="300" inputmode="url" autocomplete="off" spellcheck="false" /></label>
+            <label class="fila fila-nota" for="v-descripcion-publica"><textarea id="v-descripcion-publica" rows="3" maxlength="600" placeholder="Lo que lee el cliente: estado, service, por qué conviene…"></textarea></label>
+          </div><p class="grupo-nota">El cliente nunca ve chasis, motor, costo, dueño ni las observaciones de abajo.</p></section>
+
+          <section class="bloque"><h3 class="grupo-titulo">Observaciones internas</h3><div class="grupo"><label class="fila fila-nota" for="v-observaciones"><textarea id="v-observaciones" rows="3" maxlength="2000" placeholder="Estado mecánico, detalles, service hechos…"></textarea></label></div></section>
+
+          <p class="error" id="v-error-form" role="alert"></p>
+          <section class="bloque bloque-peligro" id="v-bloque-eliminar" hidden><h3 class="grupo-titulo">Eliminar</h3><div class="grupo">
+            <button type="button" id="v-eliminar-vehiculo" class="fila fila-accion fila-peligro"><svg class="icono-btn" aria-hidden="true"><use href="#i-basura" /></svg><span class="btn-texto">Eliminar vehículo permanentemente</span></button>
+          </div></section>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" id="v-form-cancelar">Cancelar</button><button type="submit" id="v-form-guardar"><span class="btn-texto">Agregar al stock</span></button></div>
+        </form>
+
+        <!-- Misma barra que la de guardería (mismas clases = mismas animaciones),
+             con los colores de Ventas puestos en ventas.css (.v-barra). -->
+        <nav class="barra-nav v-barra" id="v-nav" aria-label="Secciones de ventas">
+          <span class="nav-fondo" aria-hidden="true"></span>
+          <span class="nav-burbuja" aria-hidden="true"></span>
+          <button type="button" class="nav-item activo" data-v-ir="stock" aria-current="page"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-grid" /></svg></span><span class="nav-texto">Stock</span></button>
+          <button type="button" class="nav-item" data-v-ir="reservas"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-calendario" /></svg><span class="nav-contador" id="v-nav-reservas" hidden></span></span><span class="nav-texto">Reservas</span></button>
+          <button type="button" class="nav-item nav-item-nuevo" data-v-ir="nuevo"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-mas" /></svg></span><span class="nav-texto">Nuevo</span></button>
+          <button type="button" class="nav-item" data-v-ir="vendidos"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-vendido" /></svg></span><span class="nav-texto">Vendidos</span></button>
+          <button type="button" class="nav-item" data-v-ir="numeros"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-stats" /></svg></span><span class="nav-texto">Números</span></button>
+          <div class="nav-usuario">
+            <span class="nav-usuario-avatar" id="v-nav-usuario-avatar" aria-hidden="true"></span>
+            <span class="nav-usuario-textos">
+              <span class="nav-usuario-nombre" id="v-nav-usuario-nombre"></span>
+              <span class="nav-usuario-rol" id="v-nav-usuario-rol"></span>
+            </span>
+          </div>
+        </nav>
+      </section>
+
+      <div class="ficha-hero">
+        <div class="ficha-hero-contenido">
+          <div class="ficha-hero-top">
+            <img src="assets/logo-completo-blanco.png" alt="" data-marca-alt class="ficha-hero-logo" />
+            <span class="ficha-hero-acciones">
+              <button type="button" class="btn-hero-tema btn-campana" id="btn-avisos" aria-label="Avisos" aria-haspopup="dialog">
+                <svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-campana" /></svg>
+                <span class="campana-contador" id="campana-contador" hidden></span>
+              </button>
+              <button type="button" class="btn-hero-tema" id="btn-ajustes" aria-label="Ajustes" aria-haspopup="dialog">
+                <svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-ajustes" /></svg>
+              </button>
+            </span>
+          </div>
+          <div class="ficha-hero-usuario">
+            <span class="avatar-empleado" id="avatar-empleado"></span>
+            <span class="ficha-hero-textos">
+              <span class="ficha-hero-hola">Hola,</span>
+              <span class="ficha-hero-nombre" id="nombre-empleado"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-refresh-indicador" id="pull-refresh-indicador">
+        <svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-spinner" /></svg>
+      </div>
+
+      <div class="busqueda-card">
+        <form id="form-buscar" class="buscar">
+          <div class="input-agrupado">
+            <svg class="icono-input" aria-hidden="true" focusable="false"><use href="#i-auto" /></svg>
+            <div class="input-textos">
+              <label for="input-busqueda" id="label-busqueda">Buscar vehículo</label>
+              <input type="text" id="input-busqueda" placeholder="Código, dueño, marca o modelo" inputmode="text" maxlength="100" autocomplete="off" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-buscar"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-buscar" /></svg><span class="btn-texto">Buscar</span></button>
+        </form>
+
+        <div class="accesos-rapidos">
+        <button type="button" class="tarjeta-opcion tarjeta-opcion-ancha" id="btn-nuevo">
+          <svg class="tarjeta-opcion-icono" aria-hidden="true" focusable="false"><use href="#i-mas" /></svg>
+          <span class="tarjeta-opcion-textos">
+            <span class="tarjeta-opcion-titulo">Nuevo</span>
+            <span class="tarjeta-opcion-sub">Alta completa</span>
+          </span>
+          <svg class="tarjeta-opcion-flecha" aria-hidden="true" focusable="false"><use href="#i-flecha-der" /></svg>
+        </button>
+
+        <button type="button" class="tarjeta-opcion tarjeta-opcion-ancha" id="btn-nuevo-temporal" hidden>
+          <svg class="tarjeta-opcion-icono" aria-hidden="true" focusable="false"><use href="#i-reloj" /></svg>
+          <span class="tarjeta-opcion-textos">
+            <span class="tarjeta-opcion-titulo">Temporal</span>
+            <span class="tarjeta-opcion-sub">Estadía corta</span>
+          </span>
+          <svg class="tarjeta-opcion-flecha" aria-hidden="true" focusable="false"><use href="#i-flecha-der" /></svg>
+        </button>
+
+        <button type="button" class="tarjeta-opcion tarjeta-opcion-ancha" id="btn-ver-temporales">
+          <svg class="tarjeta-opcion-icono" aria-hidden="true" focusable="false"><use href="#i-reloj" /></svg>
+          <span class="tarjeta-opcion-textos">
+            <span class="tarjeta-opcion-titulo">Temporales</span>
+            <span class="tarjeta-opcion-sub">Ver activos</span>
+          </span>
+          <svg class="tarjeta-opcion-flecha" aria-hidden="true" focusable="false"><use href="#i-flecha-der" /></svg>
+        </button>
+        </div>
+
+        <form id="form-nuevo-temporal" class="form-desplegable form-lista" hidden>
+          <h2 class="subtitulo-form">Vehículo temporal</h2>
+          <p class="form-ayuda">Para estadías cortas. El código se genera solo.</p>
+          <section class="bloque"><h3 class="grupo-titulo">Dueño</h3><div class="grupo"><label class="fila" for="t-dueno"><span class="fila-etiqueta">Nombre</span><input type="text" id="t-dueno" placeholder="Nombre y apellido" required autocomplete="off" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo"><label class="fila fila-toca" for="t-tipo"><span class="fila-etiqueta">Tipo</span><select id="t-tipo" data-segmento data-marca="tipos"><option value="">Elegir</option></select></label><label class="fila" for="t-marca"><span class="fila-etiqueta">Marca</span><input type="text" id="t-marca" placeholder="Polaris" /></label><label class="fila" for="t-modelo"><span class="fila-etiqueta">Modelo</span><input type="text" id="t-modelo" placeholder="RZR Pro R" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Estadía</h3><div class="grupo"><label class="fila fila-toca" for="t-fecha-inicio"><span class="fila-etiqueta">Inicio</span><input type="date" id="t-fecha-inicio" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Observaciones</h3><div class="grupo"><label class="fila fila-nota" for="t-observaciones"><textarea id="t-observaciones" rows="3" maxlength="4000" placeholder="Algo para tener en cuenta…"></textarea></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Foto</h3><div class="grupo">
+            <button type="button" class="fila fila-accion" id="btn-foto-temporal-nuevo-camara"><svg class="icono-btn" aria-hidden="true"><use href="#i-camara" /></svg><span class="btn-texto">Sacar foto</span></button>
+            <button type="button" class="fila fila-accion" id="btn-foto-temporal-nuevo-galeria"><svg class="icono-btn" aria-hidden="true"><use href="#i-galeria" /></svg><span class="btn-texto">Elegir de galería</span></button>
+          </div><p class="grupo-nota" id="foto-temporal-nuevo-lista" hidden>Foto lista. Se guardará al confirmar los cambios.</p></section>
+          <input type="file" id="input-foto-temporal-nuevo" accept="image/*" hidden />
+          <p class="error" id="error-nuevo-temporal"></p>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" id="btn-cancelar-nuevo-temporal">Cancelar</button><button type="submit"><span class="btn-texto">Guardar y generar código</span></button></div>
+        </form>
+
+        <div class="stats-vista" id="stats-vista" hidden>
+          <h2 class="cobros-titulo">Estadísticas</h2>
+          <div class="segmento" id="stats-segmento" role="group" aria-label="Qué estadística ver">
+            <span class="segmento-indicador" aria-hidden="true"></span>
+            <button type="button" class="segmento-opcion activo" id="stats-ver-general" aria-pressed="true">General</button>
+            <button type="button" class="segmento-opcion" id="stats-ver-temporales" aria-pressed="false">Temporales</button>
+          </div>
+          <div id="stats-contenido"></div>
+          <div id="stats-temporales" hidden></div>
+        </div>
+
+        <div class="cobros-vista" id="cobros-vista" hidden>
+          <h2 class="cobros-titulo">Cobros pendientes</h2>
+          <div class="cobros-resumen" id="cobros-resumen" hidden>
+            <span class="cobros-resumen-label">Deuda total</span>
+            <span class="cobros-total" id="cobros-total"></span>
+            <span class="cobros-cantidad" id="cobros-cantidad"></span>
+          </div>
+          <div class="resultados" id="cobros-lista"></div>
+        </div>
+
+        <h2 class="titulo-tab-temporales">Vehículos temporales</h2>
+        <div class="resultados" id="temporales-lista" hidden></div>
+
+        <form id="form-nuevo" class="form-desplegable form-lista" hidden>
+          <h2 class="subtitulo-form">Vehículo nuevo</h2>
+          <p class="form-ayuda">El código se genera solo al guardar.</p>
+          <section class="bloque"><h3 class="grupo-titulo">Dueño</h3><div class="grupo"><label class="fila" for="n-dueno"><span class="fila-etiqueta">Nombre</span><input type="text" id="n-dueno" placeholder="Nombre y apellido" required autocomplete="off" /></label><label class="fila" for="n-telefono"><span class="fila-etiqueta">WhatsApp</span><input type="tel" id="n-telefono" placeholder="549 2257 12-3456" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo"><label class="fila fila-toca" for="n-tipo"><span class="fila-etiqueta">Tipo</span><select id="n-tipo" data-segmento data-marca="tipos"><option value="">Elegir</option></select></label><label class="fila" for="n-marca"><span class="fila-etiqueta">Marca</span><input type="text" id="n-marca" placeholder="Polaris" /></label><label class="fila" for="n-modelo"><span class="fila-etiqueta">Modelo</span><input type="text" id="n-modelo" placeholder="RZR Pro R" /></label><label class="fila" for="n-color"><span class="fila-etiqueta">Color</span><input type="text" id="n-color" placeholder="Rojo" /></label><label class="fila" for="n-chasis"><span class="fila-etiqueta">N° chasis</span><input type="text" id="n-chasis" placeholder="Opcional" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Contrato</h3><div class="grupo"><label class="fila fila-toca" for="n-modo"><span class="fila-etiqueta">Modo</span><select id="n-modo" data-segmento data-marca="modos"><option value="">Elegir</option></select></label><label class="fila fila-toca" for="n-fecha-inicio"><span class="fila-etiqueta">Inicio</span><input type="date" id="n-fecha-inicio" /></label><label class="fila fila-toca" for="n-fecha-fin"><span class="fila-etiqueta">Fin</span><input type="date" id="n-fecha-fin" /></label><label class="fila" for="n-valor"><span class="fila-etiqueta">Valor</span><input type="text" id="n-valor" placeholder="$ 0" inputmode="numeric" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">En la guardería</h3><div class="grupo"><label class="fila fila-toca" for="n-ubicacion"><span class="fila-etiqueta">Ubicación</span><select id="n-ubicacion" data-marca="ubicaciones"><option value="">Elegir</option></select></label><button type="button" id="btn-foto-nuevo-camara" class="fila fila-accion "><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-camara" /></svg><span class="btn-texto">Sacar foto</span></button><button type="button" id="btn-foto-nuevo-galeria" class="fila fila-accion "><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-galeria" /></svg><span class="btn-texto">Elegir de galería</span></button><span class="fila fila-ok" id="foto-nuevo-cargada" hidden><svg class="icono-btn" aria-hidden="true"><use href="#i-check" /></svg>Foto lista</span></div></section>
+          <input type="file" id="input-foto-nuevo" accept="image/*" hidden />
+          <section class="bloque"><h3 class="grupo-titulo">Observaciones</h3><div class="grupo"><label class="fila fila-nota" for="n-observaciones"><textarea id="n-observaciones" rows="3" placeholder="Algo para tener en cuenta…"></textarea></label></div></section>
+          <p class="error" id="error-nuevo"></p>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" id="btn-cancelar-nuevo">Cancelar</button><button type="submit"><span class="btn-texto">Guardar y generar código</span></button></div>
+        </form>
+
+        <p class="error" id="error-ficha"></p>
+
+        <div class="resultados" id="resultados-lista" hidden></div>
+      </div>
+
+      <div class="recientes-card" id="recientes-seccion" hidden>
+        <span class="seccion-titulo">Vehículos recientes</span>
+        <div class="recientes-lista" id="recientes-lista"></div>
+      </div>
+
+      <div id="detalle-vehiculo" hidden>
+      <div class="ficha" id="ficha" hidden>
+        <button type="button" class="volver" id="btn-volver-buscar"><svg class="icono-btn"><use href="#i-flecha-izq" /></svg>Volver a buscar</button>
+
+        <img id="f-foto" class="foto-vehiculo" alt="Foto del vehículo" hidden />
+
+        <input type="file" id="input-foto" accept="image/*" hidden />
+        <p class="error" id="error-foto"></p>
+
+        <div class="ficha-cabecera">
+          <div class="ficha-icono" id="f-icono" aria-hidden="true"></div>
+          <div class="ficha-cabecera-fila"><span class="ficha-codigo" id="f-codigo"></span><span id="f-estado"></span></div>
+          <p class="ficha-resumen" id="f-resumen"></p>
+          <span class="agregar-foto" id="par-foto" hidden>
+            <button type="button" id="btn-foto-camara" class="link-foto"><svg class="icono-btn"><use href="#i-camara" /></svg><span class="btn-texto">Sacar foto</span></button>
+            <button type="button" id="btn-foto-galeria" class="link-foto"><svg class="icono-btn"><use href="#i-galeria" /></svg><span class="btn-texto">Galería</span></button>
+          </span>
+        </div>
+
+        <section class="bloque"><h3 class="grupo-titulo">Dueño</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Nombre</span><span class="fila-valor" id="f-dueno"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">WhatsApp</span><a class="fila-valor fila-link" id="f-telefono" target="_blank" rel="noopener"></a></div><div class="fila fila-dato fila-titulo-lista"><span class="fila-etiqueta">Autorizados a retirar</span></div><ul class="grupo-lista lista-autorizados" id="f-autorizados-lista" data-vacio="Ninguno cargado"></ul></div></section>
+        
+        <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Marca</span><span class="fila-valor" id="f-marca"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Modelo</span><span class="fila-valor" id="f-modelo"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Tipo</span><span class="fila-valor" id="f-tipo"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Color</span><span class="fila-valor" id="f-color"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">N° chasis</span><span class="fila-valor" id="f-chasis"></span></div></div></section>
+        
+        <section class="bloque"><h3 class="grupo-titulo">Guardería</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Ubicación</span><span class="fila-valor" id="f-ubicacion"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Ingreso</span><span class="fila-valor" id="f-fecha-ingreso"></span></div><div class="fila fila-dato" id="fila-retirado-por"><span class="fila-etiqueta">Retirado por</span><span class="fila-valor" id="f-retirado-por"></span></div><div class="fila fila-dato" id="fila-fecha-egreso"><span class="fila-etiqueta">Egreso</span><span class="fila-valor" id="f-fecha-egreso"></span></div><a class="fila fila-accion" id="btn-wa-retiro" target="_blank" rel="noopener" hidden><svg class="icono-btn" aria-hidden="true"><use href="#i-mensaje" /></svg><span class="btn-texto">Avisar retiro por WhatsApp</span></a></div></section>
+        
+        <section class="bloque"><h3 class="grupo-titulo">Contrato</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Modo</span><span class="fila-valor" id="f-modo"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Inicio</span><span class="fila-valor" id="f-fecha-inicio"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Fin</span><span class="fila-valor" id="f-fecha-fin"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Valor</span><span class="fila-valor" id="f-valor"></span></div></div></section>
+        
+        <section class="bloque"><h3 class="grupo-titulo">Pagos</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Saldo</span><span class="fila-valor" id="f-estado-pago"></span></div><a class="fila fila-accion" id="btn-wa-saldo" target="_blank" rel="noopener" hidden><svg class="icono-btn" aria-hidden="true"><use href="#i-mensaje" /></svg><span class="btn-texto">Recordar saldo por WhatsApp</span></a><div class="fila fila-dato"><span class="fila-etiqueta">Pagado</span><span class="fila-valor" id="f-pagado"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Último pago</span><span class="fila-valor" id="f-fecha-ultimo-pago"></span></div><ul class="grupo-lista lista-pagos" id="f-pagos-lista" data-vacio="Sin pagos registrados"></ul></div></section>
+        
+        <section class="bloque"><h3 class="grupo-titulo">Servicios / mantenimiento</h3><div class="grupo"><ul class="grupo-lista lista-servicios" id="f-servicios-lista" data-vacio="Sin servicios registrados"></ul></div></section>
+        
+        <section class="bloque" id="bloque-historial"><h3 class="grupo-titulo historial-titulo">Historial <span id="historial-cantidad"></span></h3><div class="grupo"><ul class="historial-lista" id="f-historial-lista" data-vacio="Sin movimientos registrados"></ul><button type="button" class="fila fila-accion historial-ver" id="btn-historial" hidden><span class="btn-texto">Ver historial completo</span><span class="historial-mas" id="historial-mas"></span><svg class="icono-btn historial-flecha" aria-hidden="true"><use href="#i-flecha-der" /></svg></button></div></section>
+
+        <section class="bloque" id="fila-observaciones"><h3 class="grupo-titulo">Observaciones</h3><div class="grupo"><p class="fila fila-texto" id="f-observaciones"></p></div></section>
+
+        <div class="barra-acciones">
+          <button type="button" id="btn-editar-admin" class="btn-outline" hidden><svg class="icono-btn"><use href="#i-lapiz" /></svg>Editar datos</button>
+          <button type="button" id="btn-informe"><svg class="icono-btn"><use href="#i-informe" /></svg>Informe</button>
+        </div>
+      </div>
+
+      <form class="ficha form-lista" id="form-informe" hidden>
+        <h2 class="subtitulo-form">Informe</h2>
+        <p class="form-ayuda" id="informe-resumen"></p>
+
+        <section class="bloque"><h3 class="grupo-titulo">Estado</h3><div class="grupo">
+          <label class="fila fila-toca" for="e-ubicacion"><span class="fila-etiqueta">Ubicación</span><select id="e-ubicacion" data-marca="ubicaciones"><option value="">Elegir</option></select></label>
+          <button type="button" class="fila fila-switch" id="fila-retirado" role="switch" aria-checked="false"><span class="fila-etiqueta">Retirado</span><span class="interruptor" aria-hidden="true"></span></button>
+          <div class="sub-filas" id="grupo-retiro" hidden>
+            <label class="fila" for="e-retirado-por"><span class="fila-etiqueta">Retirado por</span><input type="text" id="e-retirado-por" placeholder="Nombre" autocomplete="off" /></label>
+            <label class="fila fila-toca" for="e-fecha-egreso"><span class="fila-etiqueta">Egreso</span><input type="date" id="e-fecha-egreso" /></label>
+          </div>
+          <div class="switch-retiro" id="switch-retiro" hidden><button type="button" class="switch-opcion activa" id="opcion-guarderia">En guardería</button><button type="button" class="switch-opcion" id="opcion-retirado">Retirado</button></div>
+        </div><p class="grupo-nota">La ubicación y el retiro se confirman con «Guardar estado y ubicación».</p></section>
+
+        <section class="bloque"><h3 class="grupo-titulo">Registrar un pago</h3><div class="grupo">
+          <div class="fila fila-dato"><span class="fila-etiqueta">Saldo actual</span><span class="fila-valor" id="informe-saldo"></span></div>
+          <label class="fila" for="pago-monto"><span class="fila-etiqueta">Monto</span><input type="text" id="pago-monto" placeholder="$ 0" inputmode="numeric" /></label>
+          <button type="button" id="btn-foto-comprobante" class="fila fila-accion"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-camara" /></svg><span class="btn-texto">Adjuntar comprobante</span></button>
+          <span class="fila fila-ok" id="comprobante-cargado" hidden><svg class="icono-btn" aria-hidden="true"><use href="#i-check" /></svg>Comprobante listo</span>
+          <button type="button" id="btn-agregar-pago" class="fila fila-accion"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-mas" /></svg><span class="btn-texto">Agregar pago</span></button>
+        </div>
+        <input type="file" id="input-comprobante" accept="image/*,application/pdf" hidden />
+        <p class="grupo-nota">«Agregar pago» lo guarda inmediatamente.</p>
+        <p class="error" id="error-pago"></p></section>
+
+        <section class="bloque"><h3 class="grupo-titulo">Pagos registrados</h3><div class="grupo">
+          <ul class="grupo-lista lista-pagos" id="informe-pagos-lista" data-vacio="Sin pagos registrados"></ul>
+        </div></section>
+
+        <section class="bloque"><h3 class="grupo-titulo">Autorizados a retirar</h3><div class="grupo">
+          <ul class="grupo-lista lista-autorizados" id="informe-autorizados-lista" data-vacio="Ninguno cargado"></ul>
+          <label class="fila" for="auth-nombre"><span class="fila-etiqueta">Nombre</span><input type="text" id="auth-nombre" placeholder="Nombre completo" autocomplete="off" /></label>
+          <label class="fila" for="auth-dni"><span class="fila-etiqueta">DNI</span><input type="text" id="auth-dni" placeholder="Sin puntos" inputmode="numeric" autocomplete="off" /></label>
+          <button type="button" id="btn-agregar-autorizado" class="fila fila-accion"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-mas" /></svg><span class="btn-texto">Agregar autorizado</span></button>
+        </div>
+        <p class="grupo-nota">«Agregar autorizado» lo guarda inmediatamente.</p>
+        <p class="error" id="error-autorizado"></p></section>
+
+        <section class="bloque"><h3 class="grupo-titulo">Servicios / mantenimiento</h3><div class="grupo">
+          <ul class="grupo-lista lista-servicios" id="informe-servicios-lista" data-vacio="Sin servicios registrados"></ul>
+          <label class="fila" for="servicio-descripcion"><span class="fila-etiqueta">Servicio</span><input type="text" id="servicio-descripcion" placeholder="Ej: cambio de batería" /></label>
+          <button type="button" id="btn-agregar-servicio" class="fila fila-accion"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-mas" /></svg><span class="btn-texto">Agregar servicio</span></button>
+        </div>
+        <p class="grupo-nota">«Agregar servicio» lo guarda inmediatamente.</p>
+        <p class="error" id="error-servicio"></p></section>
+
+        <p class="error" id="error-informe"></p>
+        <div class="barra-acciones">
+          <button type="button" class="btn-cancelar" id="btn-cancelar-informe">Volver a ficha</button>
+          <button type="submit"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span class="btn-texto">Guardar estado y ubicación</span></button>
+        </div>
+      </form>
+
+      <form class="ficha form-lista" id="form-editar-admin" hidden>
+        <h2 class="subtitulo-form">Editar datos</h2>
+        <section class="bloque"><h3 class="grupo-titulo">Dueño</h3><div class="grupo"><label class="fila" for="a-dueno"><span class="fila-etiqueta">Nombre</span><input type="text" id="a-dueno" placeholder="Nombre y apellido" /></label><label class="fila" for="a-telefono"><span class="fila-etiqueta">WhatsApp</span><input type="tel" id="a-telefono" placeholder="549 2257 12-3456" /></label></div></section>
+        <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo"><label class="fila fila-toca" for="a-tipo"><span class="fila-etiqueta">Tipo</span><select id="a-tipo" data-segmento data-marca="tipos"><option value="">Elegir</option></select></label><label class="fila" for="a-marca"><span class="fila-etiqueta">Marca</span><input type="text" id="a-marca" placeholder="Marca" /></label><label class="fila" for="a-modelo"><span class="fila-etiqueta">Modelo</span><input type="text" id="a-modelo" placeholder="Modelo" /></label><label class="fila" for="a-color"><span class="fila-etiqueta">Color</span><input type="text" id="a-color" placeholder="Color" /></label><label class="fila" for="a-chasis"><span class="fila-etiqueta">N° chasis</span><input type="text" id="a-chasis" placeholder="Opcional" /></label></div></section>
+        <section class="bloque"><h3 class="grupo-titulo">Contrato</h3><div class="grupo"><label class="fila fila-toca" for="a-modo"><span class="fila-etiqueta">Modo</span><select id="a-modo" data-segmento data-marca="modos"><option value="">Elegir</option></select></label><label class="fila fila-toca" for="a-fecha-inicio"><span class="fila-etiqueta">Inicio</span><input type="date" id="a-fecha-inicio" /></label><label class="fila fila-toca" for="a-fecha-fin"><span class="fila-etiqueta">Fin</span><input type="date" id="a-fecha-fin" /></label><label class="fila" for="a-valor"><span class="fila-etiqueta">Valor</span><input type="text" id="a-valor" placeholder="$ 0" inputmode="numeric" /></label></div></section>
+        <section class="bloque"><h3 class="grupo-titulo">Observaciones</h3><div class="grupo"><label class="fila fila-nota" for="a-observaciones"><textarea id="a-observaciones" rows="3" maxlength="4000" placeholder="Algo para tener en cuenta…"></textarea></label></div></section>
+        <section class="bloque"><h3 class="grupo-titulo">Foto</h3><div class="grupo">
+          <div class="foto-admin" id="foto-admin" hidden>
+            <img class="foto-admin-vista" id="foto-admin-vista" alt="Foto actual del vehículo" />
+            <button type="button" id="btn-ajustar-foto" class="fila fila-accion "><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-lapiz" /></svg><span class="btn-texto">Ajustar encuadre</span></button>
+          </div>
+          <button type="button" id="btn-admin-foto-camara" class="fila fila-accion "><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-camara" /></svg><span class="btn-texto">Sacar foto nueva</span></button>
+          <button type="button" id="btn-admin-foto-galeria" class="fila fila-accion "><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-galeria" /></svg><span class="btn-texto">Elegir de galería</span></button>
+        </div></section>
+        <section class="bloque bloque-peligro"><h3 class="grupo-titulo">Eliminar</h3><div class="grupo">
+          <button type="button" id="btn-eliminar-vehiculo" class="fila fila-accion fila-peligro"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-basura" /></svg><span class="btn-texto">Eliminar vehículo</span></button>
+        </div><p class="grupo-nota">Para cuando no renueva. Se quita de la app y queda guardado en el registro de bajas; sus pagos siguen contando en las estadísticas.</p></section>
+        <p class="error" id="error-admin"></p>
+        <div class="barra-acciones"><button type="button" class="btn-cancelar" id="btn-cancelar-admin">Cancelar</button><button type="submit"><span class="btn-texto">Guardar cambios</span></button></div>
+      </form>
+      </div>
+
+      <div id="detalle-temporal" hidden>
+        <div class="ficha" id="ficha-temporal" hidden>
+          <img id="ft-foto-real" class="foto-vehiculo" alt="Foto del vehículo temporal" hidden />
+          <p class="error" id="error-foto-temporal"></p>
+          <div class="ficha-top">
+            <button type="button" class="volver" id="btn-volver-temporales"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-flecha-izq" /></svg>Volver a temporales</button>
+          </div>
+
+          <div class="ficha-cabecera">
+            <div class="ficha-icono" id="ft-foto" aria-hidden="true"></div>
+            <div class="ficha-cabecera-fila"><span class="ficha-codigo" id="ft-codigo"></span><span id="ft-estado"></span></div>
+            <p class="ficha-resumen" id="ft-resumen"></p>
+            <span class="agregar-foto">
+              <button type="button" id="btn-editar-temporal" class="link-foto"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-lapiz" /></svg><span class="btn-texto">Editar datos</span></button>
+            </span>
+          </div>
+          <section class="bloque"><h3 class="grupo-titulo">Dueño</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Nombre</span><span class="fila-valor" id="ft-dueno"></span></div></div></section>
+        
+          <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Tipo</span><span class="fila-valor" id="ft-tipo"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Marca</span><span class="fila-valor" id="ft-marca"></span></div><div class="fila fila-dato"><span class="fila-etiqueta">Modelo</span><span class="fila-valor" id="ft-modelo"></span></div></div></section>
+        
+          <section class="bloque"><h3 class="grupo-titulo">Estadía</h3><div class="grupo"><div class="fila fila-dato"><span class="fila-etiqueta">Inicio</span><span class="fila-valor" id="ft-fecha-inicio"></span></div></div></section>
+        
+          <section class="bloque" id="ft-bloque-observaciones" hidden><h3 class="grupo-titulo">Observaciones</h3><div class="grupo"><p class="fila fila-texto" id="ft-observaciones"></p></div></section>
+          <div class="barra-acciones">
+            <button type="button" id="btn-convertir-temporal" class="btn-outline"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-flecha-der" /></svg>Pasar a permanente</button>
+            <button type="button" id="btn-cerrar-temporal"><svg class="icono-btn" aria-hidden="true" focusable="false"><use href="#i-check" /></svg>Fin de guardería</button>
+          </div>
+        </div>
+
+        <form class="ficha form-lista" id="form-editar-temporal" hidden>
+          <h2 class="subtitulo-form">Editar vehículo temporal</h2>
+          <section class="bloque"><h3 class="grupo-titulo">Dueño</h3><div class="grupo"><label class="fila" for="et-dueno"><span class="fila-etiqueta">Nombre</span><input type="text" id="et-dueno" placeholder="Nombre y apellido" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Vehículo</h3><div class="grupo"><label class="fila fila-toca" for="et-tipo"><span class="fila-etiqueta">Tipo</span><select id="et-tipo" data-segmento data-marca="tipos"><option value="">Elegir</option></select></label><label class="fila" for="et-marca"><span class="fila-etiqueta">Marca</span><input type="text" id="et-marca" placeholder="Marca" /></label><label class="fila" for="et-modelo"><span class="fila-etiqueta">Modelo</span><input type="text" id="et-modelo" placeholder="Modelo" /></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Estadía</h3><div class="grupo">
+            <label class="fila fila-toca" for="et-fecha-inicio"><span class="fila-etiqueta">Inicio</span><input type="date" id="et-fecha-inicio" /></label>
+            <button type="button" class="fila fila-switch" id="et-fila-retirado" role="switch" aria-checked="false"><span class="fila-etiqueta">Retirado</span><span class="interruptor" aria-hidden="true"></span></button>
+            <span hidden><button type="button" class="switch-opcion activa" id="et-opcion-guarderia">En guardería</button><button type="button" class="switch-opcion" id="et-opcion-retirado">Retirado</button></span>
+          </div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Observaciones</h3><div class="grupo"><label class="fila fila-nota" for="et-observaciones"><textarea id="et-observaciones" rows="3" maxlength="4000" placeholder="Algo para tener en cuenta…"></textarea></label></div></section>
+          <section class="bloque"><h3 class="grupo-titulo">Foto</h3><div class="grupo">
+            <button type="button" class="fila fila-accion" id="btn-foto-temporal-editar-camara"><svg class="icono-btn" aria-hidden="true"><use href="#i-camara" /></svg><span class="btn-texto">Sacar foto</span></button>
+            <button type="button" class="fila fila-accion" id="btn-foto-temporal-editar-galeria"><svg class="icono-btn" aria-hidden="true"><use href="#i-galeria" /></svg><span class="btn-texto">Elegir de galería</span></button>
+          </div><p class="grupo-nota" id="foto-temporal-editar-lista" hidden>Foto lista. Se guardará al confirmar los cambios.</p></section>
+          <input type="file" id="input-foto-temporal-editar" accept="image/*" hidden />
+          <p class="error" id="error-editar-temporal"></p>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" id="btn-cancelar-editar-temporal">Cancelar</button><button type="submit"><span class="btn-texto">Guardar cambios</span></button></div>
+        </form>
+
+        <form class="ficha form-lista" id="form-cerrar-temporal" hidden>
+          <h2 class="subtitulo-form">Fin de guardería</h2>
+          <section class="bloque"><h3 class="grupo-titulo">Cierre</h3><div class="grupo"><label class="fila fila-toca" for="ct-fecha-salida"><span class="fila-etiqueta">Salida</span><input type="date" id="ct-fecha-salida" required /></label><label class="fila" for="ct-monto"><span class="fila-etiqueta">Monto pagado</span><input type="text" id="ct-monto" placeholder="$ 0" inputmode="numeric" /></label></div><p class="grupo-nota">Queda anotado en la hoja Temporales para las estadísticas.</p></section>
+          <p class="error" id="error-cerrar-temporal"></p>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" id="btn-cancelar-cerrar-temporal">Cancelar</button><button type="submit"><span class="btn-texto">Confirmar y cerrar</span></button></div>
+        </form>
+      </div>
+
+      <!-- Barra de navegación de abajo. Se esconde sola cuando hay una
+           ficha o un formulario abierto (ver "Barra de navegación" en app.js). -->
+      <nav class="barra-nav" id="barra-nav" aria-label="Secciones">
+        <span class="nav-fondo" aria-hidden="true"></span>
+        <span class="nav-burbuja" aria-hidden="true"></span>
+        <button type="button" class="nav-item activo" id="nav-inicio" aria-current="page"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-casa" /></svg></span><span class="nav-texto">Inicio</span></button>
+        <button type="button" class="nav-item" id="nav-temporales"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-reloj" /></svg></span><span class="nav-texto">Temporales</span></button>
+        <button type="button" class="nav-item nav-item-nuevo" id="nav-nuevo" aria-haspopup="dialog" hidden><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-mas" /></svg></span><span class="nav-texto">Nuevo</span></button>
+        <button type="button" class="nav-item" id="nav-cobros"><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-cobros" /></svg><span class="nav-contador" id="nav-cobros-contador" hidden></span></span><span class="nav-texto">Cobros</span></button>
+        <button type="button" class="nav-item" id="nav-stats" hidden><span class="nav-icono"><svg aria-hidden="true" focusable="false"><use href="#i-stats" /></svg></span><span class="nav-texto">Estadísticas</span></button>
+        <div class="nav-usuario">
+          <span class="nav-usuario-avatar" id="nav-usuario-avatar" aria-hidden="true"></span>
+          <span class="nav-usuario-textos">
+            <span class="nav-usuario-nombre" id="nav-usuario-nombre"></span>
+            <span class="nav-usuario-rol" id="nav-usuario-rol"></span>
+          </span>
+        </div>
+      </nav>
+
+      <div class="confirmar-fondo" id="confirmar-baja" role="dialog" aria-modal="true" aria-labelledby="confirmar-baja-titulo" hidden>
+        <div class="confirmar-panel">
+          <span class="confirmar-icono" aria-hidden="true"><svg><use href="#i-basura" /></svg></span>
+          <h2 class="confirmar-titulo" id="confirmar-baja-titulo">¿Eliminar el vehículo <span id="confirmar-baja-codigo"></span>?</h2>
+          <p class="confirmar-texto" id="confirmar-baja-texto"></p>
+          <button type="button" class="btn-mantener" id="btn-mantener-baja"><span class="btn-mantener-relleno" aria-hidden="true"></span><span class="btn-mantener-texto">Mantené apretado para eliminar</span></button>
+          <button type="button" class="btn-cancelar" id="btn-cancelar-baja">Cancelar</button>
+          <p class="error" id="error-baja"></p>
+        </div>
+      </div>
+      <div class="hoja-fondo" id="hoja-fondo" hidden></div>
+      <!-- Hojas del apartado Ventas -->
+      <div class="hoja hoja-ventas" id="v-hoja-catalogo" role="dialog" aria-labelledby="v-hoja-catalogo-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="v-hoja-catalogo-titulo">Compartir catálogo</h2>
+        <p class="v-hoja-sub">El cliente ve solo los vehículos en venta, sin datos internos.</p>
+        <div class="v-cat" id="v-cat-cuerpo" aria-live="polite"></div>
+      </div>
+
+      <div class="hoja hoja-ventas" id="v-hoja-compartir" role="dialog" aria-labelledby="v-hoja-compartir-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="v-hoja-compartir-titulo">Compartir</h2>
+        <p class="v-hoja-sub" id="v-compartir-sub"></p>
+        <button type="button" class="v-opcion-compartir" id="v-compartir-link" data-v-compartir="link">
+          <span class="v-oc-icono v-oc-link"><svg aria-hidden="true" focusable="false"><use href="#i-link" /></svg></span>
+          <span class="v-oc-textos"><strong>Link a la ficha <em>Recomendado</em></strong><span id="v-compartir-link-nota">Se abre con fotos, precio y botón para consultar.</span></span>
+        </button>
+        <button type="button" class="v-opcion-compartir" id="v-compartir-fotos" data-v-compartir="fotos">
+          <span class="v-oc-icono v-oc-fotos"><svg aria-hidden="true" focusable="false"><use href="#i-galeria" /></svg></span>
+          <span class="v-oc-textos"><strong>Fotos y texto</strong><span>Manda las fotos sueltas con los datos del vehículo.</span></span>
+        </button>
+      </div>
+
+      <div class="hoja hoja-ventas" id="v-hoja-reservar" role="dialog" aria-labelledby="v-hoja-reservar-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="v-hoja-reservar-titulo">Reservar</h2>
+        <p class="v-hoja-sub" id="v-reservar-sub"></p>
+        <form id="v-form-reservar" class="form-lista" novalidate>
+          <div class="grupo">
+            <label class="fila" for="v-res-cliente"><span class="fila-etiqueta">Cliente</span><input type="text" id="v-res-cliente" placeholder="Nombre y apellido" maxlength="100" autocomplete="off" required /></label>
+            <label class="fila" for="v-res-telefono"><span class="fila-etiqueta">WhatsApp</span><input type="tel" id="v-res-telefono" placeholder="Opcional" maxlength="30" /></label>
+            <label class="fila" for="v-res-sena"><span class="fila-etiqueta">Seña</span><input type="text" id="v-res-sena" placeholder="0" inputmode="numeric" maxlength="15" /></label>
+            <label class="fila fila-toca" for="v-res-vence"><span class="fila-etiqueta">Reserva hasta</span><input type="date" id="v-res-vence" /></label>
+          </div>
+          <p class="error" id="v-error-reservar" role="alert"></p>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" data-v-cerrar-hoja>Cancelar</button><button type="submit"><span class="btn-texto">Reservar</span></button></div>
+        </form>
+      </div>
+
+      <div class="hoja hoja-ventas" id="v-hoja-vender" role="dialog" aria-labelledby="v-hoja-vender-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="v-hoja-vender-titulo">Marcar como vendido</h2>
+        <p class="v-hoja-sub" id="v-vender-sub"></p>
+        <form id="v-form-vender" class="form-lista" novalidate>
+          <div class="grupo">
+            <label class="fila" for="v-ven-precio"><span class="fila-etiqueta">Precio final</span><input type="text" id="v-ven-precio" placeholder="0" inputmode="numeric" maxlength="15" required /></label>
+            <label class="fila" for="v-ven-comprador"><span class="fila-etiqueta">Comprador</span><input type="text" id="v-ven-comprador" placeholder="Nombre y apellido" maxlength="100" autocomplete="off" required /></label>
+            <label class="fila" for="v-ven-telefono"><span class="fila-etiqueta">WhatsApp</span><input type="tel" id="v-ven-telefono" placeholder="Opcional" maxlength="30" /></label>
+            <label class="fila fila-toca" for="v-ven-pago"><span class="fila-etiqueta">Forma de pago</span><select id="v-ven-pago" data-segmento><option value="">Elegir</option><option value="contado">Contado</option><option value="transferencia">Transf.</option><option value="financiado">Financiado</option></select></label>
+            <label class="fila" for="v-ven-permuta"><span class="fila-etiqueta">Permuta</span><input type="text" id="v-ven-permuta" placeholder="Opcional: qué entregó" maxlength="100" /></label>
+            <label class="fila fila-toca" for="v-ven-fecha"><span class="fila-etiqueta">Fecha</span><input type="date" id="v-ven-fecha" required /></label>
+          </div>
+          <p class="error" id="v-error-vender" role="alert"></p>
+          <div class="barra-acciones"><button type="button" class="btn-cancelar" data-v-cerrar-hoja>Cancelar</button><button type="submit"><span class="btn-texto">Confirmar venta</span></button></div>
+        </form>
+      </div>
+
+      <div class="hoja" id="hoja-nuevo" role="dialog" aria-labelledby="hoja-nuevo-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="hoja-nuevo-titulo">¿Qué querés agregar?</h2>
+        <button type="button" class="tarjeta-opcion hoja-opcion" id="hoja-opcion-nuevo">
+          <svg class="tarjeta-opcion-icono" aria-hidden="true" focusable="false"><use href="#i-mas" /></svg>
+          <span class="tarjeta-opcion-textos">
+            <span class="tarjeta-opcion-titulo">Vehículo nuevo</span>
+            <span class="tarjeta-opcion-sub">Alta completa con contrato y foto</span>
+          </span>
+        </button>
+        <button type="button" class="tarjeta-opcion hoja-opcion" id="hoja-opcion-temporal">
+          <svg class="tarjeta-opcion-icono" aria-hidden="true" focusable="false"><use href="#i-reloj" /></svg>
+          <span class="tarjeta-opcion-textos">
+            <span class="tarjeta-opcion-titulo">Vehículo temporal</span>
+            <span class="tarjeta-opcion-sub">Estadía corta, 1 a 2 días</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="hoja hoja-alta" id="hoja-avisos" role="dialog" aria-labelledby="hoja-avisos-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="hoja-avisos-titulo">Avisos</h2>
+        <div class="avisos-lista" id="avisos-lista"></div>
+      </div>
+
+      <div class="hoja hoja-alta hoja-historial" id="hoja-historial" role="dialog" aria-labelledby="hoja-historial-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <div class="historial-cabecera"><h2 class="hoja-titulo" id="hoja-historial-titulo">Historial</h2><p class="historial-sub" id="historial-sub"></p></div>
+        <div class="historial-filtros" id="historial-filtros" role="tablist" aria-label="Filtrar historial"><button type="button" class="activo" data-filtro="todo">Todo</button><button type="button" data-filtro="pago">Pagos</button><button type="button" data-filtro="servicio">Servicios</button><button type="button" data-filtro="movimiento">Movimientos</button></div>
+        <div class="historial-completo" id="historial-completo"></div>
+      </div>
+
+      <div class="hoja" id="hoja-ajustes" role="dialog" aria-labelledby="hoja-ajustes-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="hoja-ajustes-titulo">Ajustes</h2>
+        <p class="hoja-usuario" id="hoja-usuario"></p>
+        <button type="button" class="ajuste-fila" id="btn-tema">
+          <svg aria-hidden="true" focusable="false"><use id="icono-tema" href="#i-luna" /></svg>
+          <span id="texto-tema">Cambiar a tema oscuro</span>
+        </button>
+        <div class="ajuste-menu" id="ajuste-menu">
+          <span class="ajuste-menu-titulo">Menú lateral</span>
+          <div class="ajuste-menu-opciones" role="radiogroup" aria-label="Estilo del menú lateral">
+            <button type="button" class="ajuste-menu-opcion" data-menu="oscuro" role="radio">
+              <span class="menu-muestra menu-muestra-oscuro" aria-hidden="true"><i></i></span>Oscuro
+            </button>
+            <button type="button" class="ajuste-menu-opcion" data-menu="claro" role="radio">
+              <span class="menu-muestra menu-muestra-claro" aria-hidden="true"><i></i></span>Claro
+            </button>
+            <button type="button" class="ajuste-menu-opcion" data-menu="compacto" role="radio">
+              <span class="menu-muestra menu-muestra-compacto" aria-hidden="true"><i></i></span>Compacto
+            </button>
+          </div>
+        </div>
+        <button type="button" class="ajuste-fila ajuste-area" id="btn-cambiar-area" data-solo-ventas hidden>
+          <svg aria-hidden="true" focusable="false"><use href="#i-intercambio" /></svg>
+          <span id="texto-cambiar-area">Ir a Ventas</span>
+        </button>
+        <button type="button" class="ajuste-fila ajuste-solo-ventas" id="btn-ml-ajustes">
+          <svg aria-hidden="true" focusable="false"><use href="#i-etiqueta" /></svg>
+          <span>Actualizar desde MercadoLibre</span>
+        </button>
+        <button type="button" class="ajuste-fila" id="btn-personal" hidden>
+          <svg aria-hidden="true" focusable="false"><use href="#i-usuario" /></svg>
+          <span>Gestionar personal</span>
+        </button>
+        <button type="button" class="ajuste-fila ajuste-instalar" id="btn-instalar" hidden>
+          <svg aria-hidden="true" focusable="false"><use href="#i-instalar" /></svg>
+          <span class="btn-texto">Instalar la app en este dispositivo</span>
+        </button>
+        <button type="button" class="ajuste-fila" id="btn-cambiar-clave">
+          <svg aria-hidden="true" focusable="false"><use href="#i-candado" /></svg>
+          <span>Cambiar mi contraseña</span>
+        </button>
+        <button type="button" class="ajuste-fila ajuste-salir" id="btn-logout">
+          <svg aria-hidden="true" focusable="false"><use href="#i-salir" /></svg>
+          <span>Salir</span>
+        </button>
+      </div>
+
+      <div class="hoja hoja-alta" id="hoja-personal" role="dialog" aria-labelledby="hoja-personal-titulo" hidden>
+        <span class="hoja-manija" aria-hidden="true"></span>
+        <h2 class="hoja-titulo" id="hoja-personal-titulo">Personal</h2>
+        <p class="personal-ayuda">Cada empleado tiene su propio usuario. Las contraseñas temporales se muestran una sola vez.</p>
+        <p class="error" id="personal-error" role="alert"></p>
+        <div class="personal-temporal" id="personal-temporal" hidden>
+          <strong>Contraseña temporal</strong>
+          <code id="personal-clave-temporal"></code>
+          <p>Entregala personalmente. El empleado deberá cambiarla al ingresar.</p>
+        </div>
+        <div class="personal-lista" id="personal-lista"></div>
+        <form id="form-crear-personal" class="personal-form form-lista">
+          <h3 class="grupo-titulo">Agregar empleado</h3>
+          <div class="grupo">
+            <label class="fila" for="personal-nombre"><span class="fila-etiqueta">Nombre</span><input id="personal-nombre" type="text" maxlength="100" autocomplete="off" placeholder="Nombre y apellido" required /></label>
+            <label class="fila" for="personal-usuario"><span class="fila-etiqueta">Usuario</span><input id="personal-usuario" type="text" minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]+" autocomplete="off" autocapitalize="none" placeholder="Ej: juanp" required /></label>
+            <label class="fila fila-toca" for="personal-rol"><span class="fila-etiqueta">Permisos</span><select id="personal-rol" data-segmento><option value="empleado">Empleado</option><option value="guarderia">Guardería</option><option value="ventas" data-solo-ventas>Ventas</option><option value="admin">Admin</option></select></label>
+          </div>
+          <p class="grupo-nota">Se genera una contraseña temporal que el empleado cambia al entrar por primera vez.</p>
+          <button type="submit" class="btn-login">Crear usuario</button>
+        </form>
+
+      </div>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="marca.js" defer></script>
+  <script src="ui/actualizaciones.js" defer></script>
+  <script src="ui/formato.js" defer></script>
+  <script src="ui/busqueda.js" defer></script>
+  <script src="ventas/ventas.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ui/fotos-temporales.js" defer></script>
+</body>
+</html>

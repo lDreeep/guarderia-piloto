@@ -1,0 +1,13 @@
+-- Datos INVENTADOS para la demo de Ventas. Correr DESPUÉS de datos_demo.sql.
+-- Las fotos se cargan desde la app (Ventas → vehículo → Editar → fotos).
+begin;
+insert into ventas_vehiculos (codigo,estado,condicion,tipo,marca,modelo,anio,color,uso_valor,uso_unidad,chasis,extras,papeles,ubicacion,propiedad,origen,dueno_nombre,dueno_telefono,precio_minimo,comision_tipo,comision_valor,acuerdo_hasta,moneda,costo,precio,fecha_ingreso,creado_por,descripcion_publica,reserva) values
+('V-101','disponible','usado','UTV','Polaris','RZR Pro R',2023,'Gris',1850,'km','DEMO-RZR-001','{Techo,Parabrisas,Audio,"Luces LED"}','Al día','Galpón 1','propio','compra',null,null,null,null,null,null,'USD',28000,32500,current_date-20,'Admin Demo','Service de los 1.500 km hecho en concesionario. Cubiertas al 70%. Siempre guardado bajo techo.',null),
+('V-102','reservado','nuevo','UTV','Can-Am','Maverick X3 RS',2025,'Naranja',0,'km','DEMO-CAN-002','{Malacate}','Al día','Galpón 1','propio','compra',null,null,null,null,null,null,'USD',36000,41900,current_date-12,'Admin Demo','0 km, con garantía oficial.','{"cliente":"Martín Gómez","telefono":"5491155000000","sena":2000,"fecha":"2026-12-01","vence":"2026-12-20"}'),
+('V-103','disponible','usado','ATV','Honda','TRX 420 FA',2021,'Rojo',3200,'km','DEMO-HON-003','{Malacate,Baúl}','Al día','Galpón 2','consignacion',null,'Diego Pereyra','5491155000274',7000,'porcentaje',5,current_date+60,'USD',null,7800,current_date-30,'Admin Demo','Muy cuidado, uso recreativo. Se entrega con service hecho.',null),
+('V-104','disponible','usado','UTV','Kawasaki','Teryx KRX 1000',2022,'Verde',210,'hs','DEMO-KAW-004','{Techo}','Al día','Galpón 2','propio','parte_de_pago',null,null,null,null,null,null,'USD',21000,24900,current_date-8,'Admin Demo','Recibido en parte de pago. Motor revisado.',null),
+('V-105','disponible','nuevo','MX','KTM','250 SX-F',2025,'Naranja',0,'hs','DEMO-KTM-005','{}','Al día','Taller','propio','compra',null,null,null,null,null,null,'USD',9800,11900,current_date-5,'Admin Demo','0 hs, lista para pista.',null),
+('V-106','disponible','usado','ATV','Yamaha','Grizzly 700',2020,'Azul',5400,'km','DEMO-YAM-006','{Malacate,"Cubiertas nuevas"}','Al día','Galpón 1','consignacion',null,'Sofía Romero','5491155000411',8500,'monto',400,current_date+45,'USD',null,9200,current_date-15,'Admin Demo','Único dueño. Cubiertas nuevas.',null),
+('V-107','disponible','usado','UTV','CFMoto','ZForce 950',2023,'Blanco',900,'km','DEMO-CFM-007','{Techo,Parabrisas}','En trámite','Galpón 2','propio','compra',null,null,null,null,null,null,'ARS',18000000,21500000,current_date-3,'Admin Demo','Excelente estado. Papeles en trámite, se entregan con la unidad.',null);
+update ventas_control set ultimo=107;
+commit;
