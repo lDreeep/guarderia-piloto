@@ -1,13 +1,13 @@
 // Generado por `npm run marca` a partir de marca.json. No editar a mano.
 window.MARCA = Object.freeze({
-  "nombre": "Guardería Demo",
-  "nombreCorto": "Guardería",
+  "nombre": "Guardería Piloto",
+  "nombreCorto": "Piloto",
   "ciudad": "Pinamar",
   "provincia": "Buenos Aires",
-  "horarioCierre": "20hs",
+  "horarioCierre": "19hs",
   "ubicaciones": [
-    "Galpón 1",
-    "Galpón 2",
+    "Galpón A",
+    "Galpón B",
     "Taller"
   ],
   "tipos": [

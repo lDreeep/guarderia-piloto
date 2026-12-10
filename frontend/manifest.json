@@ -1,10 +1,10 @@
 {
-  "name": "Guardería",
-  "short_name": "Guardería",
+  "name": "Piloto",
+  "short_name": "Piloto",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1724",
-  "theme_color": "#0777b9",
+  "background_color": "#1d1410",
+  "theme_color": "#e0662b",
   "icons": [
     {
       "src": "assets/icono-blanco-192.png",
@@ -28,5 +28,5 @@
   "id": "./",
   "scope": "./",
   "lang": "es-AR",
-  "description": "Guardería de vehículos de Guardería Demo"
+  "description": "Guardería de vehículos de Guardería Piloto"
 }

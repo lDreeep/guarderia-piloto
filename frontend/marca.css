@@ -1,14 +1,14 @@
 /* Generado por `npm run marca` a partir de marca.json. No editar a mano. */
 :root {
-  --azul: #0777b9;
-  --azul-oscuro: #055c92;
-  --azul-claro: #1596e0;
-  --azul-rgb: 7, 119, 185;
-  --azul-modo-oscuro: #6cc4f2;
-  --azul-tinta: #0b1724;
+  --azul: #e0662b;
+  --azul-oscuro: #b84f1d;
+  --azul-claro: #f08a55;
+  --azul-rgb: 224, 102, 43;
+  --azul-modo-oscuro: #f7a77c;
+  --azul-tinta: #1d1410;
 }
 .sin-ventas [data-solo-ventas] { display: none !important; }
 /* Flechita de las listas desplegables (no admite variables). */
 .grupo .fila select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230777b9' stroke-width='2.4'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0662b' stroke-width='2.4'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
 }
